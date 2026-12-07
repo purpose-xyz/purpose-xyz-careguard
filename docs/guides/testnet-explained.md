@@ -1,6 +1,6 @@
-# CareGuard is currently running on Stellar testnet
+# purpose-xyz-careguard is currently running on Stellar testnet
 
-CareGuard is designed for real-world caregiving workflows, but it currently operates on the Stellar testnet rather than the live Stellar network.
+purpose-xyz-careguard is designed for real-world caregiving workflows, but it currently operates on the Stellar testnet rather than the live Stellar network.
 
 This is intentional and important for safety:
 
@@ -28,9 +28,9 @@ Every payment created by the agent should be visible on the Stellar testnet expl
 
 You can also check the agent wallet on the explorer and look for `USDC` balances on the testnet network.
 
-## Why this is the default for CareGuard
+## Why this is the default for purpose-xyz-careguard
 
-CareGuard is a financial workflow tool for sensitive decisions about healthcare spending. Testnet is the safest way to:
+purpose-xyz-careguard is a financial workflow tool for sensitive decisions about healthcare spending. Testnet is the safest way to:
 
 - demo the product without real financial risk
 - validate payment flows and policy enforcement
@@ -40,7 +40,7 @@ CareGuard is a financial workflow tool for sensitive decisions about healthcare 
 
 If you are reviewing a transaction and wondering whether real money was used, the answer is: not in the default setup.
 
-CareGuard is currently in testnet mode for safety and validation. Any production rollout would require a separate configuration and a verified funding model before real funds are used.
+purpose-xyz-careguard is currently in testnet mode for safety and validation. Any production rollout would require a separate configuration and a verified funding model before real funds are used.
 
 ## Related reading
 

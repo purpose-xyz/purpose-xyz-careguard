@@ -1,6 +1,6 @@
 # Medications Tab — A Guide for Caregivers
 
-This guide explains what you see on the **Medications tab** of the CareGuard dashboard: the tracked medication list, the pharmacy price comparison, the savings figure, and how the agent uses this information to actually place an order.
+This guide explains what you see on the **Medications tab** of the purpose-xyz-careguard dashboard: the tracked medication list, the pharmacy price comparison, the savings figure, and how the agent uses this information to actually place an order.
 
 ---
 
@@ -8,7 +8,7 @@ This guide explains what you see on the **Medications tab** of the CareGuard das
 
 ### 1. Tracked Medications
 
-The Medications tab lists the medications CareGuard is watching prices for. Each row shows:
+The Medications tab lists the medications purpose-xyz-careguard is watching prices for. Each row shows:
 
 - The **medication name**
 - Either the **best price found so far** (which pharmacy, and at what price), or a "not yet compared" note if the agent hasn't checked prices for that medication yet
@@ -26,10 +26,10 @@ Once at least one price comparison has completed, a **Download PDF** button appe
 
 ## Adding or removing tracked medications
 
-In the current version of CareGuard, the medication list is a fixed starter set (Lisinopril, Metformin, Atorvastatin, and Amlodipine) rather than something you edit directly from the Medications tab — there is no "Add medication" button on this screen yet. If you need to track a different medication or dosage:
+In the current version of purpose-xyz-careguard, the medication list is a fixed starter set (Lisinopril, Metformin, Atorvastatin, and Amlodipine) rather than something you edit directly from the Medications tab — there is no "Add medication" button on this screen yet. If you need to track a different medication or dosage:
 
 - Ask the agent directly (via the chat/interaction surface, if enabled in your deployment) to compare prices for a specific drug — this uses the same `compare_pharmacy_prices` tool behind the scenes and works for any medication, not just the four listed on this tab.
-- For anything outside that ad-hoc use, check with whoever manages your CareGuard deployment, since editing the tracked list currently requires a code or configuration change rather than a dashboard action.
+- For anything outside that ad-hoc use, check with whoever manages your purpose-xyz-careguard deployment, since editing the tracked list currently requires a code or configuration change rather than a dashboard action.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-CareGuard exposes several externally reachable HTTP endpoints. The current auth model is intentionally simple:
+purpose-xyz-careguard exposes several externally reachable HTTP endpoints. The current auth model is intentionally simple:
 
 - `/agent/*` requires a shared `Bearer` token stored in `process.env.CAREGIVER_TOKEN`.
 - `/metrics` is optionally protected by `process.env.METRICS_TOKEN`.
@@ -49,28 +49,28 @@ The dashboard stores the caregiver token in browser storage and sends it via `Au
 
 - **Required credential:** `Authorization: Bearer <CARE GIVER_TOKEN>`
 - **Authorized actor:** caregiver dashboard or any trusted client that holds the shared token.
-- **Trust boundary:** external caller → CareGuard server.
+- **Trust boundary:** external caller → purpose-xyz-careguard server.
 - **Current limitation:** no per-user or multi-recipient authorization model. Any valid token has full caregiver privileges.
 
 ### `/metrics`
 
 - **Required credential:** optional `Authorization: Bearer <METRICS_TOKEN>` when set
 - **Authorized actor:** metrics scraper or observability tooling
-- **Trust boundary:** monitoring system → CareGuard server
+- **Trust boundary:** monitoring system → purpose-xyz-careguard server
 - **Current limitation:** metrics scrapes are either public or global-token protected; there is no collector-specific ACL.
 
 ### `/health` and `/ready`
 
 - **Required credential:** none
 - **Authorized actor:** load balancers, uptime probes, host-level monitoring
-- **Trust boundary:** public probe → CareGuard server
+- **Trust boundary:** public probe → purpose-xyz-careguard server
 - **Rationale:** these probes must remain reachable by orchestration systems.
 
 ### Root `/` and other public info
 
 - **Required credential:** none
 - **Authorized actor:** anyone
-- **Trust boundary:** public HTTP client → CareGuard server
+- **Trust boundary:** public HTTP client → purpose-xyz-careguard server
 
 ## Authorization scope
 

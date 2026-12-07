@@ -1,6 +1,6 @@
 # Game-Day Drill #967: Runtime `STELLAR_NETWORK` Switch via SIGHUP
 
-> **Issue:** [#967](https://github.com/harystyleseze/careguard/issues/967)  
+> **Issue:** [#967](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/967)  
 > **Runbook:** [docs/runbooks/switch-network.md](../runbooks/switch-network.md)  
 > **Target Environment:** Staging
 

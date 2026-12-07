@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for the CareGuard dashboard (Next.js 16, app router).
+# Multi-stage Dockerfile for the purpose-xyz-careguard dashboard (Next.js 16, app router).
 # Uses Next.js standalone output so the runtime image is small and self-contained.
 
 # ---------- deps ----------

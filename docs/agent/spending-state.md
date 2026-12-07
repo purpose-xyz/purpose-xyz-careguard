@@ -1,6 +1,6 @@
 # Spending State Lifecycle
 
-CareGuard keeps spending data in memory per care recipient and syncs it to disk atomically.
+purpose-xyz-careguard keeps spending data in memory per care recipient and syncs it to disk atomically.
 
 - `loadSpending(recipientId)` returns the cached state when it is still fresh.
 - The cache refreshes from `data/recipients/<recipientId>/spending.json` every 5 seconds.

@@ -7,7 +7,7 @@
  * the same process as the server) plus sends a notification and writes an
  * audit log entry.
  *
- * Also prints a clean balance summary table across all 6 CareGuard wallets.
+ * Also prints a clean balance summary table across all 6 purpose-xyz-careguard wallets.
  *
  * Usage:
  *   npm run wallet:check

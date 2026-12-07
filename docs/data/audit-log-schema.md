@@ -294,7 +294,7 @@ Field notes:
 - [ADR 008: Append-Only Hash-Chained Audit Log Design](../adr/008-audit-log-hash-chain.md) —
   design rationale, consequences, and residual risks
 - [`docs/data/storage.md`](./storage.md) — where this file sits alongside
-  the rest of CareGuard's runtime state under `data/`
+  the rest of purpose-xyz-careguard's runtime state under `data/`
 - [`docs/data/retention.md`](./retention.md) — retention periods and the
   tension between "append-only, tamper-evident" and lawful data erasure
 - [`docs/runbooks/audit-log-tamper-detected.md`](../runbooks/audit-log-tamper-detected.md) —

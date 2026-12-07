@@ -1,8 +1,8 @@
 # The Settings Tab — A Guide for Caregivers
 
-This guide explains everything you see in the **Settings** tab of the CareGuard dashboard, in plain language. You do not need any technical background to follow it.
+This guide explains everything you see in the **Settings** tab of the purpose-xyz-careguard dashboard, in plain language. You do not need any technical background to follow it.
 
-Settings is where you keep the care recipient's details up to date, record how you want to be reached, switch between the people you care for, and pause or resume the CareGuard agent.
+Settings is where you keep the care recipient's details up to date, record how you want to be reached, switch between the people you care for, and pause or resume the purpose-xyz-careguard agent.
 
 Related guides:
 
@@ -84,11 +84,11 @@ This field records **how you prefer to be contacted** — for example `Email + S
 It is important to understand what this field does and does not do:
 
 - It is a **written preference**, so anyone else looking at the account can see how you want to be reached.
-- It does **not** switch delivery channels on by itself. Which alerts actually go out by email, text message or Slack is set up once by whoever installed CareGuard, together with the contact details held in the spending policy.
+- It does **not** switch delivery channels on by itself. Which alerts actually go out by email, text message or Slack is set up once by whoever installed purpose-xyz-careguard, together with the contact details held in the spending policy.
 
-If you change this field and expect the change to take effect, tell whoever set up your CareGuard installation so they can match the delivery settings to it.
+If you change this field and expect the change to take effect, tell whoever set up your purpose-xyz-careguard installation so they can match the delivery settings to it.
 
-### What CareGuard sends alerts about
+### What purpose-xyz-careguard sends alerts about
 
 Once alerts are switched on for your installation, these are the events that raise one:
 
@@ -115,13 +115,13 @@ Alerts are not the same as approvals. An alert tells you something already happe
 
 Click **Cancel** instead and nothing is saved — the cards go back to the values that were there before.
 
-One thing to know: if you clear a text field and save, CareGuard keeps the **previous** value rather than storing a blank. Fields cannot be emptied from this screen. To correct a value, type the new one over the old one.
+One thing to know: if you clear a text field and save, purpose-xyz-careguard keeps the **previous** value rather than storing a blank. Fields cannot be emptied from this screen. To correct a value, type the new one over the old one.
 
 ---
 
 ## Agent Configuration
 
-This card describes the CareGuard agent itself. Only the first item can be changed.
+This card describes the purpose-xyz-careguard agent itself. Only the first item can be changed.
 
 ### Agent Status
 
@@ -152,7 +152,7 @@ If copying fails — some browsers block it — a small message appears with the
 
 ## Language: viewing the dashboard in English or Spanish
 
-The CareGuard dashboard is available in **English (`en`)** and **Spanish (`es`)**. English is used unless you ask for Spanish.
+The purpose-xyz-careguard dashboard is available in **English (`en`)** and **Spanish (`es`)**. English is used unless you ask for Spanish.
 
 For the full language list, switching steps, and current translation coverage, see [Dashboard Language Support](language-support.md).
 
@@ -190,10 +190,10 @@ Bookmark the Spanish address and the dashboard opens in Spanish every time. Movi
 No. It lives in the web address. Bookmark the Spanish address if you want Spanish every time.
 
 **I changed the Notifications field but I am not getting texts.**
-That field records your preference; it does not switch text messaging on by itself. Ask whoever set up your CareGuard installation to enable the channel and to confirm the phone number held in the spending policy.
+That field records your preference; it does not switch text messaging on by itself. Ask whoever set up your purpose-xyz-careguard installation to enable the channel and to confirm the phone number held in the spending policy.
 
 **Why can I not edit the wallet address, network or LLM provider?**
-Those are set when CareGuard is installed and are shown here only so you can check them. Changing them would point the agent at a different wallet or service, so it is deliberately not something the dashboard allows.
+Those are set when purpose-xyz-careguard is installed and are shown here only so you can check them. Changing them would point the agent at a different wallet or service, so it is deliberately not something the dashboard allows.
 
 **I emptied a field and saved, but the old value came back.**
 That is expected — a blank entry is treated as "no change". Type the new value over the old one instead.

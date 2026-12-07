@@ -1,6 +1,6 @@
 # What it costs to run the agent
 
-CareGuard's agent pays a very small fee every time it looks something up — a pharmacy
+purpose-xyz-careguard's agent pays a very small fee every time it looks something up — a pharmacy
 price, a bill audit, a drug interaction check. This guide explains those fees in plain
 terms and, importantly, keeps them separate from the actual medication and bill payments
 the agent makes on your behalf.
@@ -45,7 +45,7 @@ costs a few cents in operating costs — not dollars.
 
 From the [README](../../README.md#use-case-maria--rosa):
 
-> CareGuard found **$69.76/month in medication savings** and caught **$1,195 in billing
+> purpose-xyz-careguard found **$69.76/month in medication savings** and caught **$1,195 in billing
 > errors** — for **$0.03 in agent API costs**.
 
 That three-cent figure is the agent's total operating cost for the whole job:

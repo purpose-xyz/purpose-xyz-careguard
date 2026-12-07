@@ -17,7 +17,7 @@ Since the dashboard and other clients need to transition to the new key, a direc
    openssl rand -hex 32
    ```
 
-2. Temporarily update the `requireApiKey` middleware in [shared/auth.ts](file:///Users/favoureze/careguard/shared/auth.ts) to accept both the old and new keys:
+2. Temporarily update the `requireApiKey` middleware in [shared/auth.ts](file:///Users/purpose-xyz/purpose-xyz-careguard/shared/auth.ts) to accept both the old and new keys:
    ```typescript
    const oldKey = process.env.AGENT_API_KEY;
    const newKey = process.env.NEW_AGENT_API_KEY; // Add this temporarily
@@ -46,7 +46,7 @@ Since the dashboard and other clients need to transition to the new key, a direc
    - Remove `AGENT_API_KEY` (the old key).
    - Rename `NEW_AGENT_API_KEY` to `AGENT_API_KEY`.
 
-2. Revert the temporary changes in the `requireApiKey` middleware in [shared/auth.ts](file:///Users/favoureze/careguard/shared/auth.ts) to only authenticate against the single `AGENT_API_KEY`.
+2. Revert the temporary changes in the `requireApiKey` middleware in [shared/auth.ts](file:///Users/purpose-xyz/purpose-xyz-careguard/shared/auth.ts) to only authenticate against the single `AGENT_API_KEY`.
 
 3. Redeploy the backend services. The rotation is now complete, and the old key is fully revoked.
 

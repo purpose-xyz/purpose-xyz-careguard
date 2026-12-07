@@ -1,6 +1,6 @@
 # Wallet Tab — A Guide for Caregivers
 
-This guide explains what you see on the **Wallet tab** of the CareGuard dashboard: the balance display, the wallet address, and how to fund the agent's wallet.
+This guide explains what you see on the **Wallet tab** of the purpose-xyz-careguard dashboard: the balance display, the wallet address, and how to fund the agent's wallet.
 
 ---
 
@@ -58,13 +58,13 @@ If the XLM balance drops too low, the agent pauses even though it may still have
 
 ## Testnet vs. Mainnet
 
-In the default setup, CareGuard runs on **Stellar Testnet**. This means:
+In the default setup, purpose-xyz-careguard runs on **Stellar Testnet**. This means:
 
 - The USDC and XLM in the wallet are **testnet tokens** — they have no real-world value
 - You can get free testnet funds from faucets
 - All transactions are on a test network, not the live Stellar blockchain
 
-If your CareGuard instance is configured for **Stellar Mainnet** (via `NEXT_PUBLIC_STELLAR_NETWORK=public`), the balances represent real funds. See [Testnet Explained](testnet-explained.md) for more details.
+If your purpose-xyz-careguard instance is configured for **Stellar Mainnet** (via `NEXT_PUBLIC_STELLAR_NETWORK=public`), the balances represent real funds. See [Testnet Explained](testnet-explained.md) for more details.
 
 ---
 
@@ -112,6 +112,6 @@ If the balance cards show a loading error:
 ## Related reading
 
 - [Agent Pause and Resume](agent-pause-and-resume.md) — what to do when the agent pauses
-- [Testnet Explained](testnet-explained.md) — why CareGuard uses testnet money
+- [Testnet Explained](testnet-explained.md) — why purpose-xyz-careguard uses testnet money
 - [Paying with x402](../api-examples/paying-with-x402.md) — how the x402 payment protocol works
 - [Getting Started](getting-started-caregiver.md) — full setup walkthrough

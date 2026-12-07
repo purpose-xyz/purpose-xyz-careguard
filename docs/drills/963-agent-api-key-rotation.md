@@ -1,6 +1,6 @@
 # Game-Day Drill #963: Zero-Downtime `AGENT_API_KEY` Rotation in Staging
 
-> **Issue:** [#963](https://github.com/harystyleseze/careguard/issues/963)  
+> **Issue:** [#963](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/963)  
 > **Runbook:** [docs/runbooks/rotate-agent-api-key.md](../runbooks/rotate-agent-api-key.md)  
 > **Target Environment:** Staging
 

@@ -2,7 +2,7 @@
  * docker-teardown.ts
  *
  * Safely wraps `docker compose down -v`, which deletes ALL named volumes:
- *   - careguard SQLite database (spending log, care recipients)
+ *   - purpose-xyz-careguard SQLite database (spending log, care recipients)
  *   - Redis data (session state, rate-limit counters)
  *   - Grafana dashboards and datasource config
  *   - Prometheus TSDB (metrics history)
@@ -18,7 +18,7 @@ import { createInterface } from 'readline';
 const skipConfirmation = process.argv.includes('--yes') || process.argv.includes('-y');
 
 const VOLUMES_DELETED = [
-  'careguard SQLite database  (spending log, care recipients)',
+  'purpose-xyz-careguard SQLite database  (spending log, care recipients)',
   'Redis data                 (session state, rate-limit counters)',
   'Grafana dashboards         (provisioned configs)',
   'Prometheus TSDB            (metrics history)',

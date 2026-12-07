@@ -1,4 +1,4 @@
-# CareGuard Prometheus Alerting Rules — Issue #774
+# purpose-xyz-careguard Prometheus Alerting Rules — Issue #774
 #
 # Alert rules covering key failure conditions observed through the metrics
 # defined in shared/metrics.ts.  Grouped by subsystem for readability.
@@ -24,7 +24,7 @@ groups:
         # error rate burns the monthly error budget in ~6 hours, so fast detection
         # is warranted. Pair with the 1-hour window (below) to avoid paging on
         # short spikes.
-        expr: careguard:agent_run_error:ratio_rate5m > 0.05
+        expr: purpose-xyz-careguard:agent_run_error:ratio_rate5m > 0.05
         for: 5m
         labels:
           severity: warning
@@ -33,12 +33,12 @@ groups:
           description: >
             {{ $value | humanizePercentage }} of agent runs are failing.
             Check agent logs for LLM errors, tool timeouts, or policy blocks.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
       - alert: AgentRunErrorRateCritical
         # Fire when more than 10 % of agent runs fail over the last 1 hour.
         # At 10 % the monthly SLO error budget is exhausted in ~3 hours.
-        expr: careguard:agent_run_error:ratio_rate1h > 0.10
+        expr: purpose-xyz-careguard:agent_run_error:ratio_rate1h > 0.10
         for: 10m
         labels:
           severity: critical
@@ -47,7 +47,7 @@ groups:
           description: >
             {{ $value | humanizePercentage }} of agent runs are failing over the
             past hour. Immediate investigation required.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
       - alert: AgentIterationLimitBreached
         # Fire when agents are consistently hitting the iteration cap.
@@ -62,7 +62,7 @@ groups:
           description: >
             {{ $value }} iteration-limit hits per second in the last 5 min.
             The LLM may be looping or context may be exhausted.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
   # -------------------------------------------------------------------------
   # Per-tool failure rates (agent_tool_calls_total) — Issue #956
@@ -91,7 +91,7 @@ groups:
             Tool {{ $labels.tool }} is failing {{ $value | humanizePercentage }}
             of calls over the last 5 min. Check OZ facilitator connectivity and
             the corresponding x402 endpoint.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
       - alert: AgentToolErrorRateHigh
         # Fire when any non-x402 tool's error rate exceeds 10 % over 5 min
@@ -114,7 +114,7 @@ groups:
             Tool {{ $labels.tool }} is failing {{ $value | humanizePercentage }}
             of calls over the last 5 min. Check agent logs for tool-specific
             validation errors, timeouts, or downstream service failures.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
   # -------------------------------------------------------------------------
   # Stellar transaction failures
@@ -125,7 +125,7 @@ groups:
         # Fire when more than 2 % of submitted Stellar transactions fail over 5 min.
         # Threshold rationale: SLO target is ≥ 99.5 % success. At 2 % the monthly
         # budget is exhausted in ~10 hours — fast page.
-        expr: careguard:stellar_tx_error:ratio_rate5m > 0.02
+        expr: purpose-xyz-careguard:stellar_tx_error:ratio_rate5m > 0.02
         for: 5m
         labels:
           severity: warning
@@ -134,12 +134,12 @@ groups:
           description: >
             {{ $value | humanizePercentage }} of Stellar transactions are failing.
             Check Horizon connectivity and sequence-number contention.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
       - alert: StellarTxFailureRateCritical
         # Fire when more than 5 % of Stellar txs fail over 5 min sustained for 10 min.
         # At this rate payments to pharmacies and bill payments are broadly broken.
-        expr: careguard:stellar_tx_error:ratio_rate5m > 0.05
+        expr: purpose-xyz-careguard:stellar_tx_error:ratio_rate5m > 0.05
         for: 10m
         labels:
           severity: critical
@@ -148,7 +148,7 @@ groups:
           description: >
             {{ $value | humanizePercentage }} of Stellar transactions are failing
             over the past 15 min. Payments are broadly degraded.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
       - alert: StellarBadSeqRetriesHigh
         # Sustained bad-sequence retries indicate account sequence contention
@@ -162,7 +162,7 @@ groups:
           description: >
             {{ $value | humanize }} retries/s due to sequence-number conflicts.
             Consider serialising submissions or using a sequence cache.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
   # -------------------------------------------------------------------------
   # Spending policy blocks and payment rejections
@@ -184,7 +184,7 @@ groups:
             {{ $value | humanize }} policy blocks per minute over the last 5 min.
             Verify that spending limits are correctly configured and the agent is
             not looping on a single expensive action.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
       - alert: PaymentRejectionRateSustained
         # Fire when payments are being rejected at > 1 per minute for 10 min.
@@ -200,7 +200,7 @@ groups:
             {{ $value | humanize }} payment rejections per minute. This may
             indicate invalid payment credentials, an outage on the payment
             gateway, or mismatched USDC balances.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/wallet-low.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/wallet-low.md"
 
       - alert: AgentTransactionRejectionRateSustained
         # Fire when > 10 % of agent transactions are rejected over 5 min, sustained
@@ -229,7 +229,7 @@ groups:
             rejected.  This covers both spending-policy blocks and Stellar
             network failures — check PolicyBlockRateSustained and
             StellarTxFailureRateHigh to narrow the cause.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/wallet-low.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/wallet-low.md"
 
   # -------------------------------------------------------------------------
   # Agent spending / budget overruns (#950)
@@ -263,7 +263,7 @@ groups:
             budget threshold.  This may indicate a runaway agent loop or an
             unexpected cost spike.  Check the Spending by Category dashboard
             panel and verify the spending policy limits.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/agent-cost-overrun.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/agent-cost-overrun.md"
 
   # -------------------------------------------------------------------------
   # Agent queue depth / saturation
@@ -284,7 +284,7 @@ groups:
           description: >
             {{ $value }} agent runs are executing concurrently. New requests may
             be queued or rejected. Consider scaling horizontally.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
       - alert: AgentQueueSaturated
         # Fire when waiting jobs > 0 sustained for 5 min — the queue is full
@@ -299,7 +299,7 @@ groups:
           description: >
             {{ $value }} agent requests are waiting in the queue. The service
             is not keeping up with demand. Immediate action required.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
   # -------------------------------------------------------------------------
   # LLM health
@@ -310,7 +310,7 @@ groups:
         # Fire when > 1 % of agent runs hit an LLM API error over 5 min.
         # Threshold rationale: SLO target is ≤ 1 % LLM error rate (slo.md).
         # Breaching this even briefly means the SLO target is at risk.
-        expr: careguard:agent_llm_error:ratio_rate5m > 0.01
+        expr: purpose-xyz-careguard:agent_llm_error:ratio_rate5m > 0.01
         for: 5m
         labels:
           severity: warning
@@ -319,7 +319,7 @@ groups:
           description: >
             {{ $value | humanizePercentage }} of agent runs are hitting LLM
             errors. Check the LLM provider status and API key validity.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/rotate-agent-api-key.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/rotate-agent-api-key.md"
 
       - alert: AgentLlmContextNearExhaustion
         # Fire when the latest context-usage ratio is above 90 %.
@@ -335,7 +335,7 @@ groups:
             Context usage ratio is {{ $value | humanizePercentage }}.
             The model may start truncating earlier conversation turns,
             leading to missed context and incorrect decisions.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
   # -------------------------------------------------------------------------
   # Bill audit guardrails
@@ -359,7 +359,7 @@ groups:
             between legitimate complex caregiver bills (requiring a higher
             BILL_AUDIT_MAX_ITEMS) and abuse probing the limit (requiring rate
             limiting) per the runbook.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/tune-audit-thresholds.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/tune-audit-thresholds.md"
 
   # -------------------------------------------------------------------------
   # Node.js process health (default prom-client metrics)
@@ -379,7 +379,7 @@ groups:
           description: >
             Event-loop lag is {{ $value | humanizeDuration }}. Investigate
             CPU-heavy handlers, synchronous I/O, or GC pauses stalling requests.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/process-health.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/process-health.md"
 
       - alert: NodejsHeapUsageHigh
         # Fire when V8 heap used exceeds 85 % of allocated heap total for 10 min.
@@ -394,11 +394,11 @@ groups:
           description: >
             V8 heap utilisation is {{ $value | humanizePercentage }}. Check for
             in-memory cache growth, unclosed streams, or retained closures.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/process-health.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/process-health.md"
 
       - alert: NodejsResidentMemoryHigh
         # Fire when process RSS exceeds 512 MiB sustained for 10 min.
-        # Threshold rationale: typical CareGuard container footprint is ~150-250 MiB;
+        # Threshold rationale: typical purpose-xyz-careguard container footprint is ~150-250 MiB;
         # > 512 MiB risks OOMKill on standard 512 MiB-1 GiB Render/Docker tiers.
         expr: process_resident_memory_bytes > 536870912
         for: 10m
@@ -409,7 +409,7 @@ groups:
           description: >
             Resident set size is {{ $value | humanize1024 }}B. Inspect heap
             snapshots and native buffers for memory leaks before OOMKill occurs.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/process-health.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/process-health.md"
 
       - alert: NodejsGcDurationHigh
         # Fire when GC consumes > 100 ms/s (10 % of wall-clock time) over 5 min.
@@ -423,4 +423,4 @@ groups:
           description: >
             GC is consuming {{ $value | humanizePercentage }} of CPU time over
             the last 5 min. Check allocation rates and heap pressure.
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/process-health.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/process-health.md"

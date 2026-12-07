@@ -1,5 +1,5 @@
 /**
- * CareGuard Unified Server — All services on one port for production deployment.
+ * purpose-xyz-careguard Unified Server — All services on one port for production deployment.
  *
  * Mounts: Pharmacy API, Bill Audit API, Drug Interaction API, Pharmacy Payment (MPP),
  * and AI Agent — all on a single Express app.
@@ -434,7 +434,7 @@ app.use(createApiDocsRouter());
 app.get("/", (_req, res) => {
   const state = getAgentState();
   res.json({
-    service: "CareGuard AI Agent",
+    service: "purpose-xyz-careguard AI Agent",
     version: "1.0.0",
     network: NETWORK,
     llm: `${LLM_BASE_URL} / ${LLM_MODEL}`,
@@ -1726,7 +1726,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         degraded: isDegradedMode,
         availableDrugs: getAvailableDrugs(),
       },
-      "CareGuard Unified Server started",
+      "purpose-xyz-careguard Unified Server started",
     );
     await startWalletBalanceScheduler();
     startOrderStatusReminderCron();

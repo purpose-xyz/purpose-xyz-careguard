@@ -1,6 +1,6 @@
 # Versioning and SemVer Guidelines
 
-CareGuard follows [Semantic Versioning (SemVer)](https://semver.org/) with a single monorepo version. This document defines what constitutes a breaking change, how the version is tracked, and how it feeds the release workflow.
+purpose-xyz-careguard follows [Semantic Versioning (SemVer)](https://semver.org/) with a single monorepo version. This document defines what constitutes a breaking change, how the version is tracked, and how it feeds the release workflow.
 
 ## Version Format
 
@@ -19,7 +19,7 @@ Examples: `v1.0.0`, `v1.2.3`, `v2.0.0`
 
 ## Monorepo Versioning Strategy
 
-CareGuard is a monorepo with multiple services, but releases use **one unified version** for the entire project:
+purpose-xyz-careguard is a monorepo with multiple services, but releases use **one unified version** for the entire project:
 
 | Component | Version | Rationale |
 |-----------|---------|-----------|

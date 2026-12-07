@@ -1,15 +1,15 @@
 openapi: '3.1.0'
 info:
-  title: 'CareGuard API'
+  title: 'purpose-xyz-careguard API'
   version: '1.0.0'
-  description: 'OpenAPI spec for CareGuard services: agent spending, pharmacy, bill audit, drug interactions, and payments. See docs/api-examples/rate-limits.md for rate-limit behavior, response headers, and retry guidance.'
+  description: 'OpenAPI spec for purpose-xyz-careguard services: agent spending, pharmacy, bill audit, drug interactions, and payments. See docs/api-examples/rate-limits.md for rate-limit behavior, response headers, and retry guidance.'
   externalDocs:
     description: 'Authentication schemes and endpoint requirements'
     url: 'api-examples/authentication.md'
 servers:
   - url: 'http://localhost:3000'
     description: 'Development server'
-  - url: 'https://api.careguard.xyz'
+  - url: 'https://api.purpose-xyz-careguard.xyz'
     description: 'Production server'
 security: []
 components:

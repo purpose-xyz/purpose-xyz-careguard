@@ -6,7 +6,7 @@ This guide explains the profile fields for a care recipient, which fields are re
 
 ## What is a care recipient profile
 
-A care recipient is the person you are managing healthcare for using CareGuard. The profile stores key information about them that the agent uses for medication comparisons, bill audits, and other tasks.
+A care recipient is the person you are managing healthcare for using purpose-xyz-careguard. The profile stores key information about them that the agent uses for medication comparisons, bill audits, and other tasks.
 
 ---
 
@@ -24,9 +24,9 @@ A care recipient is the person you are managing healthcare for using CareGuard. 
 
 ## Creating a care recipient profile
 
-Profiles are created when you first set up CareGuard. The system comes with a default profile for demonstration purposes.
+Profiles are created when you first set up purpose-xyz-careguard. The system comes with a default profile for demonstration purposes.
 
-To create a new care recipient profile, use the CareGuard API:
+To create a new care recipient profile, use the purpose-xyz-careguard API:
 
 ```bash
 curl -X POST http://localhost:3000/recipients \

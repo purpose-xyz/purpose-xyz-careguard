@@ -1,6 +1,6 @@
-# What the CareGuard Agent Can Do
+# What the purpose-xyz-careguard Agent Can Do
 
-CareGuard helps with medication costs, medical bills, and spending records. The seven items below describe the kinds of work caregivers can ask it to do. They are grouped by caregiver task, so one task may involve several steps behind the scenes.
+purpose-xyz-careguard helps with medication costs, medical bills, and spending records. The seven items below describe the kinds of work caregivers can ask it to do. They are grouped by caregiver task, so one task may involve several steps behind the scenes.
 
 ## The agent's seven capabilities
 
@@ -27,6 +27,6 @@ See [Approval Threshold](approval-threshold.md) and [The Approvals Tab](approval
 
 ## What remains your decision
 
-CareGuard does not diagnose, prescribe, change a medication plan, or replace a pharmacist or clinician. It does not guarantee a pharmacy has an item in stock, determine whether a bill is correct, or send a dispute letter without your action. Check names, amounts, and recommendations before acting, and consult a pharmacist about medication concerns.
+purpose-xyz-careguard does not diagnose, prescribe, change a medication plan, or replace a pharmacist or clinician. It does not guarantee a pharmacy has an item in stock, determine whether a bill is correct, or send a dispute letter without your action. Check names, amounts, and recommendations before acting, and consult a pharmacist about medication concerns.
 
 For setup steps, see the [caregiver onboarding checklist](onboarding-checklist.md). For the first dashboard walkthrough, see [Getting Started](getting-started-caregiver.md).

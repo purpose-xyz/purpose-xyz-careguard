@@ -1,6 +1,6 @@
 # Dashboard Language Support
 
-The CareGuard dashboard currently supports **English** and **Spanish**. English is the default. Spanish translations are provided in `dashboard/messages/es.json`, alongside the English source strings in `dashboard/messages/en.json`.
+The purpose-xyz-careguard dashboard currently supports **English** and **Spanish**. English is the default. Spanish translations are provided in `dashboard/messages/es.json`, alongside the English source strings in `dashboard/messages/en.json`.
 
 ## Switch languages
 

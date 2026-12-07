@@ -1,7 +1,7 @@
 # Runbook: Grafana Dashboard Backup and Recovery
 
 > **Known pre-existing issue, verified while writing this runbook — read
-> this first.** `docker/grafana/provisioning/dashboards/careguard.yml`
+> this first.** `docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml`
 > currently declares `path` as a **top-level** field under the provider
 > entry. Grafana 11.3 (the version this repo pins in `docker-compose.yml`)
 > requires `path` **nested under an `options:` key** for the file
@@ -11,7 +11,7 @@
 > provisioning files with `path` at the top level fails to start at all
 > (`Failed to initialize file readers: ... failed to load dashboards, path
 > param is not a string`); moving the exact same line under `options:` and
-> nothing else fixed it, and the same real, unmodified `careguard.json`,
+> nothing else fixed it, and the same real, unmodified `purpose-xyz-careguard.json`,
 > `agent.json`, and `payments.json` then provisioned correctly. **This means
 > every procedure below assumes a working Grafana container, but the
 > `grafana` service as currently configured will not start at all** — this
@@ -55,7 +55,7 @@ that was never exported.
    provisioning config error is fatal to Grafana's startup, not a "some
    dashboards missing" partial failure.
 1. Confirm what's actually missing. `docker/grafana/dashboards/` has three
-   provisioned dashboards today: `careguard.json` (uid `careguard-overview`),
+   provisioned dashboards today: `purpose-xyz-careguard.json` (uid `careguard-overview`),
    `agent.json` (uid `careguard-agent`), `payments.json` (uid
    `careguard-payments`) — documented per-panel in
    [`docs/observability/dashboard-guide.md`](../observability/dashboard-guide.md).
@@ -83,7 +83,7 @@ compose up
 `docker/grafana/dashboards/` on every boot (both are bind-mounted read-only
 — see `docker-compose.yml`), so anything defined in those git-tracked files
 reappears automatically within the provider's `updateIntervalSeconds: 10`
-(`docker/grafana/provisioning/dashboards/careguard.yml`). No manual restore
+(`docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml`). No manual restore
 action is needed for these — this is the same reasoning
 [`docs/observability/prometheus-retention.md`](../observability/prometheus-retention.md)
 already gives for why "dashboards survive volume loss" while Prometheus's
@@ -105,7 +105,7 @@ file:
 - Any dashboard created directly in the Grafana UI (never saved as a file
   under `docker/grafana/dashboards/`).
 - Any UI edit to a *provisioned* dashboard. `allowUiUpdates: true`
-  (`docker/grafana/provisioning/dashboards/careguard.yml`) lets you edit and
+  (`docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml`) lets you edit and
   save a provisioned dashboard in the UI, but the save target is this
   database, not the read-only provisioning file
   (`./docker/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro` in
@@ -155,7 +155,7 @@ curl -s http://admin:admin@localhost:3030/api/dashboards/uid/<uid> | jq '.dashbo
 
 Before committing the exported file, match the convention the three
 existing dashboards already use — checked directly against
-`docker/grafana/dashboards/careguard.json`, `agent.json`, and
+`docker/grafana/dashboards/purpose-xyz-careguard.json`, `agent.json`, and
 `payments.json`:
 
 - Set `"id": null` — a real numeric `id` is instance-specific and Grafana's
@@ -171,7 +171,7 @@ existing dashboards already use — checked directly against
   of the version number, so this field doesn't need manual bumping.
 
 Then either restart Grafana or wait 10s for `updateIntervalSeconds` to pick
-up the new file, and confirm the dashboard now loads with the `careguard`
+up the new file, and confirm the dashboard now loads with the `purpose-xyz-careguard`
 provider (visible in **Dashboard settings** as read-only-by-file — this is
 expected and correct).
 
@@ -179,7 +179,7 @@ expected and correct).
 
 Datasources (`docker/grafana/provisioning/datasources/prometheus.yml`) and
 dashboard provisioning config
-(`docker/grafana/provisioning/dashboards/careguard.yml`) are both under the
+(`docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml`) are both under the
 same read-only bind mount as the dashboard JSON
 (`./docker/grafana/provisioning:/etc/grafana/provisioning:ro`) — since both
 are git-tracked, `docker compose up -d grafana` on a completely fresh clone

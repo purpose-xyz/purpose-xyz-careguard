@@ -1,6 +1,6 @@
 # Runbook: Tuning Bill-Audit Thresholds
 
-This runbook describes how to configure and tune the medical bill audit multipliers in CareGuard.
+This runbook describes how to configure and tune the medical bill audit multipliers in purpose-xyz-careguard.
 
 ## Environment Variables
 
@@ -15,7 +15,7 @@ Three environment variables control how the bill auditor flags overcharges and u
 
 ## Validation Rules
 
-On server startup, CareGuard validates the configurations to ensure sanity. The following validation condition MUST be met:
+On server startup, purpose-xyz-careguard validates the configurations to ensure sanity. The following validation condition MUST be met:
 ```
 BILL_AUDIT_UPCODED_MULTIPLIER > BILL_AUDIT_OVERCHARGE_MULTIPLIER > BILL_AUDIT_SUGGESTED_MULTIPLIER > 1.0
 ```

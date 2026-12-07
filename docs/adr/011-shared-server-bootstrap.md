@@ -2,11 +2,11 @@
 
 - **Status:** Proposed
 - **Date:** 2026-08-27
-- **Relates to:** [#1440](https://github.com/harystyleseze/careguard/issues/1440)
+- **Relates to:** [#1440](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/1440)
 
 ## Context
 
-CareGuard has six server entrypoints that each independently import and wire the same middleware modules:
+purpose-xyz-careguard has six server entrypoints that each independently import and wire the same middleware modules:
 
 - `server.ts` (unified, port 3004)
 - `agent/server.ts` (standalone agent, port 3004)

@@ -2,7 +2,7 @@
 
 ## Temperature Settings
 
-CareGuard uses differentiated temperature settings to balance determinism with natural language generation:
+purpose-xyz-careguard uses differentiated temperature settings to balance determinism with natural language generation:
 
 ### Tool-Call Temperature (Default: 0)
 
@@ -99,7 +99,7 @@ Example from a tuning session:
 
 ## max_tokens Heuristic (Issue #280)
 
-To optimize costs, CareGuard uses a context-aware heuristic for `max_tokens` instead of a fixed value:
+To optimize costs, purpose-xyz-careguard uses a context-aware heuristic for `max_tokens` instead of a fixed value:
 
 ### Token Budget by Iteration Type
 

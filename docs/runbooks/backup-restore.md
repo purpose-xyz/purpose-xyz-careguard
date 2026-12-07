@@ -1,6 +1,6 @@
 # Runbook: Backup and Disaster Recovery
 
-This runbook outlines the backup cadences, recovery targets (RTO/RPO), and step-by-step restore procedures for CareGuard's file-backed stores, Redis database, and Grafana monitoring state.
+This runbook outlines the backup cadences, recovery targets (RTO/RPO), and step-by-step restore procedures for purpose-xyz-careguard's file-backed stores, Redis database, and Grafana monitoring state.
 
 ---
 
@@ -23,7 +23,7 @@ This runbook outlines the backup cadences, recovery targets (RTO/RPO), and step-
 **Diagnosis**
 1. Check if the filesystem directory `data/` is present and accessible:
    ```bash
-   ls -la /Users/favoureze/careguard/data
+   ls -la /Users/purpose-xyz/purpose-xyz-careguard/data
    ```
 2. Verify if the Docker containers are running:
    ```bash
@@ -50,7 +50,7 @@ This runbook outlines the backup cadences, recovery targets (RTO/RPO), and step-
 
 We back up the following resources:
 - **File-backed Stores (Agent & Audit Logs)**:
-  - **Paths**: `/Users/favoureze/careguard/data`
+  - **Paths**: `/Users/purpose-xyz/purpose-xyz-careguard/data`
   - **Cadence**: Hourly incremental snapshot.
   - **Mechanism**: Encrypted `tar` snapshot uploaded to AWS S3 (or equivalent WORM-enabled secure object storage) with versioning enabled.
   - **Zero RPO Strategy for Audit Log**:
@@ -78,11 +78,11 @@ docker compose stop server redis grafana
 1. Download the latest trusted data archive from remote secure storage.
 2. Remove any corrupted data files:
    ```bash
-   rm -rf /Users/favoureze/careguard/data/*
+   rm -rf /Users/purpose-xyz/purpose-xyz-careguard/data/*
    ```
 3. Extract the clean backup files:
    ```bash
-   tar -xzf careguard-data-backup-latest.tar.gz -C /Users/favoureze/careguard/
+   tar -xzf careguard-data-backup-latest.tar.gz -C /Users/purpose-xyz/purpose-xyz-careguard/
    ```
 4. If there are missing tail logs for the cryptographic audit log (`audit.log.jsonl`) since the last hourly snapshot, fetch the tail entries from the secure remote logging provider and append them to the local `data/audit.log.jsonl` file.
 

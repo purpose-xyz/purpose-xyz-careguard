@@ -1,6 +1,6 @@
 # Data Retention Policy
 
-CareGuard persists spending records, medication order history, and an
+purpose-xyz-careguard persists spending records, medication order history, and an
 append-only audit log containing health-adjacent data, with no previously
 documented retention or deletion policy. This doc defines how long each data
 class is kept, how a data subject's data is deleted on request, and the
@@ -22,12 +22,12 @@ For the PII risk this policy formalises a response to, see
 |---|---|---|---|---|
 | **Spending records** | `data/recipients/{id}/spending.json`, `spending.snapshot.json` | Live/compacted USDC spend totals by category, transaction list, tx hashes | Yes — spending pattern is PHI-adjacent (reveals treatment cost/frequency); wallet addresses are PII | For the life of the active caregiver–recipient relationship. Deleted within 30 days of offboarding or an erasure request (see below). |
 | **Orders** | `data/recipients/{id}/orders.json`, `transactions.jsonl` | Medication names, pharmacy names, dollar amounts, timestamps, recipient wallet addresses | Yes — medication names are PHI; wallet addresses are PII | Same as spending records — they're written by the same save path (`saveSpending`/`appendTransaction` in `agent/tools.ts`) and share its lifecycle. |
-| **Care recipient profile** *(not named in the issue, included for completeness — see note below)* | `data/careguard.sqlite`, `care_recipients` table | Name, age, medication list, primary doctor, insurance — via `services/care-recipients/db.ts` | Yes — this is the single most sensitive PHI store in the system | Same as spending records: life of the relationship, deleted within 30 days of offboarding/erasure. |
+| **Care recipient profile** *(not named in the issue, included for completeness — see note below)* | `data/purpose-xyz-careguard.sqlite`, `care_recipients` table | Name, age, medication list, primary doctor, insurance — via `services/care-recipients/db.ts` | Yes — this is the single most sensitive PHI store in the system | Same as spending records: life of the relationship, deleted within 30 days of offboarding/erasure. |
 | **Audit log** | `data/audit.log.jsonl` (+ rotated archives `.1`–`.12`) | Every suspicious task, policy violation, cap breach, and (per `docs/runbooks/rotate-secrets.md`) secret-rotation event — actor, event type, and a `details` object that can include recipient-identifying context | Yes, via `details` | **Policy target: 6 years** from creation, aligned with HIPAA's documentation-retention rule for security-incident records (45 CFR § 164.316(b)(2)(i) — see "HIPAA/GDPR obligations" below). **Not currently enforced by the code** — see the note directly below the table. Not deleted on a routine schedule otherwise; see "Tension with the append-only chain" below for how erasure requests are actually handled. |
-| **Application logs** | stdout only (`shared/logger.ts`, pino) — CareGuard does not write logs to a file or `data/` itself | Request IDs, agent run IDs, HTTP metadata; secrets and Stellar seeds are redacted at the logger level (`redact.paths`, `STELLAR_KEY_RE`) but request bodies/task text are not fully scrubbed (`task` is truncated to 100 chars, not redacted) | Possibly — truncated task text could contain a name before PHI scrubbing runs | **Not controlled by this application.** Retention is whatever the hosting platform provides. On Render (this repo's actual deploy target — see `render.yaml`, `Dockerfile`), retention is **7 / 14 / 30 days** depending on the *workspace's* billing plan (Hobby / Professional / Organization) — a setting outside this repo, not the `plan: free` service tier in `render.yaml`. If log retention beyond that window is required for compliance evidence, stream to an external log sink; this repo does not do so today (the same "no backup process today" gap already documented for metrics in [`docs/observability/prometheus-retention.md`](../observability/prometheus-retention.md)). |
+| **Application logs** | stdout only (`shared/logger.ts`, pino) — purpose-xyz-careguard does not write logs to a file or `data/` itself | Request IDs, agent run IDs, HTTP metadata; secrets and Stellar seeds are redacted at the logger level (`redact.paths`, `STELLAR_KEY_RE`) but request bodies/task text are not fully scrubbed (`task` is truncated to 100 chars, not redacted) | Possibly — truncated task text could contain a name before PHI scrubbing runs | **Not controlled by this application.** Retention is whatever the hosting platform provides. On Render (this repo's actual deploy target — see `render.yaml`, `Dockerfile`), retention is **7 / 14 / 30 days** depending on the *workspace's* billing plan (Hobby / Professional / Organization) — a setting outside this repo, not the `plan: free` service tier in `render.yaml`. If log retention beyond that window is required for compliance evidence, stream to an external log sink; this repo does not do so today (the same "no backup process today" gap already documented for metrics in [`docs/observability/prometheus-retention.md`](../observability/prometheus-retention.md)). |
 
 **Why "care recipient profile" is included even though the issue names only
-"spending, orders, audit log, logs":** `data/careguard.sqlite` didn't exist
+"spending, orders, audit log, logs":** `data/purpose-xyz-careguard.sqlite` didn't exist
 yet when [ADR 002](../adr/002-pii-in-persistence.md) was written, and it
 holds a full medication list, doctor, and insurance record — omitting the
 most sensitive PHI table in the system from a document specifically about
@@ -73,7 +73,7 @@ exists, erasure is a manual, operator-run procedure:
    `orders.json`, and `policy.json` together, since they share one directory
    by design (`getRecipientDir()` in `agent/tools.ts`).
 3. **Delete the care-recipient profile row**: `DELETE FROM care_recipients
-   WHERE id = '<id>'` against `data/careguard.sqlite` (no ORM/migration
+   WHERE id = '<id>'` against `data/purpose-xyz-careguard.sqlite` (no ORM/migration
    layer exists yet — see `services/care-recipients/db.ts`).
 4. **Do not delete matching audit log entries** — see the next section for
    why, and what to do instead.
@@ -176,7 +176,7 @@ this issue.
   varies by state and isn't something this repo can determine or fix
   centrally. The 30-day figure for those data classes comes from GDPR's
   storage-limitation/erasure-response framework instead, not from HIPAA.
-- **Accepted-risk posture, testnet vs. mainnet**: CareGuard runs on Stellar
+- **Accepted-risk posture, testnet vs. mainnet**: purpose-xyz-careguard runs on Stellar
   testnet today (`STELLAR_NETWORK=testnet`), and every data class above
   currently holds synthetic demo data (Rosa, Maria) rather than real patient
   information — so a gap like "no encryption at rest" is accepted as

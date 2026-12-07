@@ -1,6 +1,6 @@
 # Sentry Setup and Escalation
 
-How Sentry is wired into CareGuard's Express servers via
+How Sentry is wired into purpose-xyz-careguard's Express servers via
 [`shared/sentry.ts`](../../shared/sentry.ts), how to enable it, what gets
 redacted before an event is sent, and what happens after an error fires.
 
@@ -79,7 +79,7 @@ not rely on Sentry's own generic scrubbing.
 
 ## Escalation path
 
-CareGuard does not currently have a paging tool (PagerDuty/Opsgenie)
+purpose-xyz-careguard does not currently have a paging tool (PagerDuty/Opsgenie)
 integrated — Sentry alerting today is email/Sentry-UI-based, and on-call
 response is informal. Until that changes, use this as the working escalation
 policy:

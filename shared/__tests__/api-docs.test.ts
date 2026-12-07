@@ -17,7 +17,7 @@ import { createApiDocsRouter, DOCS_ROUTE, SPEC_ROUTE, SCALAR_CDN_URL } from "../
 
 const SPEC_FIXTURE = `openapi: '3.1.0'
 info:
-  title: 'CareGuard API'
+  title: 'purpose-xyz-careguard API'
   version: '1.0.0'
 paths:
   /health:

@@ -1,10 +1,10 @@
-# Contributing to CareGuard
+# Contributing to purpose-xyz-careguard
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/harystyleseze/careguard
-cd careguard
+git clone https://github.com/purpose-xyz/purpose-xyz-careguard
+cd purpose-xyz-careguard
 npm install --legacy-peer-deps
 cp .env.example .env
 npm run setup   # generates testnet wallets
@@ -86,7 +86,7 @@ When cutting a release, update [`docs/release/compatibility-matrix.md`](docs/rel
 
 ## Test Layout
 
-CareGuard splits tests across two projects configured via [`vitest.workspace.ts`](vitest.workspace.ts). This workspace configuration organizes tests into distinct project boundaries based on execution environment and responsibility.
+purpose-xyz-careguard splits tests across two projects configured via [`vitest.workspace.ts`](vitest.workspace.ts). This workspace configuration organizes tests into distinct project boundaries based on execution environment and responsibility.
 
 ### Project Boundaries & Glob Patterns
 
@@ -233,7 +233,7 @@ Every new metric must also be added to
 
 ## Local Lock Troubleshooting
 
-CareGuard uses `proper-lockfile` around local JSON state writes in `server.ts`,
+purpose-xyz-careguard uses `proper-lockfile` around local JSON state writes in `server.ts`,
 `shared/audit-log.ts`, and `services/pharmacy-payment/server.ts`. Those locks
 prevent concurrent requests from corrupting data under `data/`, but a killed
 dev server can leave a stale `*.lock` directory behind.

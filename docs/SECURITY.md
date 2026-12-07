@@ -1,4 +1,4 @@
-# CareGuard Security Model
+# purpose-xyz-careguard Security Model
 
 ## Security reference docs
 
@@ -8,7 +8,7 @@
 
 ## Threat Model
 
-CareGuard is an autonomous healthcare financial agent that makes real payments on Stellar. The primary adversarial surface is the `/agent/run` endpoint, which accepts free-text tasks from the caregiver dashboard and routes them into an LLM that can call financial tools.
+purpose-xyz-careguard is an autonomous healthcare financial agent that makes real payments on Stellar. The primary adversarial surface is the `/agent/run` endpoint, which accepts free-text tasks from the caregiver dashboard and routes them into an LLM that can call financial tools.
 
 ---
 
@@ -74,7 +74,7 @@ Log format: JSON in `NODE_ENV=production`, pino-pretty in development.
 
 ### Data flow to LLM providers
 
-CareGuard sends two types of text to the configured LLM provider (Groq, OpenAI, OpenRouter, etc.):
+purpose-xyz-careguard sends two types of text to the configured LLM provider (Groq, OpenAI, OpenRouter, etc.):
 
 | What | When | Contains PHI? |
 |------|------|---------------|

@@ -16,7 +16,7 @@ Any of the following:
 
 All tools that call protected x402 endpoints (`pharmacy-prices`, `bill-audit`, `drug-interaction`) will fail for every user session. The agent cannot complete any request that requires a paid API query. Free endpoints (e.g. `GET /bill`) remain unaffected.
 
-CareGuard currently runs in **fail-closed** mode for x402: if the OZ facilitator cannot verify a payment, the request returns an error rather than proceeding without payment. This is intentional — proceeding without payment confirmation could result in unsettled Stellar transactions and broken audit trails.
+purpose-xyz-careguard currently runs in **fail-closed** mode for x402: if the OZ facilitator cannot verify a payment, the request returns an error rather than proceeding without payment. This is intentional — proceeding without payment confirmation could result in unsettled Stellar transactions and broken audit trails.
 
 ---
 
@@ -116,4 +116,4 @@ Action items:
 - [rotate-secrets.md](rotate-secrets.md) — if outage is caused by an expired/invalid API key
 - [wallet-low.md](wallet-low.md) — if the agent wallet ran dry mid-session
 - [Game-Day Drill #962](../drills/962-oz-facilitator-outage.md) — staging outage rehearsal & SLA timing
-- Issue [#130](https://github.com/harystyleseze/careguard/issues/130) — runbook collection spec
+- Issue [#130](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/130) — runbook collection spec

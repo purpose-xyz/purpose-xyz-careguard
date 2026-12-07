@@ -51,7 +51,7 @@ function runBenchmark1319(iterations = 1000) {
 
   for (const count of counts) {
     const tempDir = mkdtempSync(join(tmpdir(), `careguard-recipients-${count}-`));
-    const dbPath = join(tempDir, "careguard.sqlite");
+    const dbPath = join(tempDir, "purpose-xyz-careguard.sqlite");
     const store = new CareRecipientsStore(dbPath);
 
     // Populate with realistic recipient entities
@@ -394,7 +394,7 @@ function runBenchmark1322(iterations = 50000) {
 // MAIN RUNNER
 // ============================================================================
 async function main() {
-  console.log("Starting CareGuard Benchmark Suite for Issues #1319, #1320, #1321, #1322...");
+  console.log("Starting purpose-xyz-careguard Benchmark Suite for Issues #1319, #1320, #1321, #1322...");
   const tStart = performance.now();
 
   const r1319 = runBenchmark1319();

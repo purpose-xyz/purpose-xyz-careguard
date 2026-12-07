@@ -10,13 +10,13 @@ docker compose up -d grafana
 
 Access the web UI at `http://localhost:3000` (default credentials: `admin` / `admin`).
 
-Dashboards are loaded automatically from `docker/grafana/dashboards/` via the provisioning provider defined in `docker/grafana/provisioning/dashboards/careguard.yml`. The Prometheus datasource is configured in `docker/grafana/provisioning/datasources/prometheus.yml` and targets `http://prometheus:9090`.
+Dashboards are loaded automatically from `docker/grafana/dashboards/` via the provisioning provider defined in `docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml`. The Prometheus datasource is configured in `docker/grafana/provisioning/datasources/prometheus.yml` and targets `http://prometheus:9090`.
 
 All metrics are defined in `shared/metrics.ts` using a custom prom-client `Registry`.
 
 ---
 
-## Dashboard: CareGuard Overview (`careguard-overview`)
+## Dashboard: purpose-xyz-careguard Overview (`careguard-overview`)
 
 The combined overview dashboard showing high-level health of the entire system.
 
@@ -86,13 +86,13 @@ The combined overview dashboard showing high-level health of the entire system.
 
 ---
 
-## Dashboard: CareGuard - Agent (`careguard-agent`)
+## Dashboard: purpose-xyz-careguard - Agent (`careguard-agent`)
 
 Per-service dashboard focused on the AI agent runtime and LLM interactions.
 
 ### Agent Runs (Stat)
 
-See CareGuard Overview above.
+See purpose-xyz-careguard Overview above.
 
 ### Agent Runs Rate (Timeseries)
 
@@ -112,7 +112,7 @@ See CareGuard Overview above.
 
 ### LLM Tokens (24h) / LLM Tokens per Day
 
-See CareGuard Overview above.
+See purpose-xyz-careguard Overview above.
 
 ### LLM Context Usage Ratio
 
@@ -146,7 +146,7 @@ See CareGuard Overview above.
 
 ---
 
-## Dashboard: CareGuard - Payments (`careguard-payments`)
+## Dashboard: purpose-xyz-careguard - Payments (`careguard-payments`)
 
 Per-service dashboard focused on Stellar payments, x402 settlements, and transaction health.
 
@@ -163,7 +163,7 @@ Per-service dashboard focused on Stellar payments, x402 settlements, and transac
 
 ### Spending by Category
 
-See CareGuard Overview above.
+See purpose-xyz-careguard Overview above.
 
 ### Transaction Status Breakdown / Volume by Status
 
@@ -198,10 +198,10 @@ See CareGuard Overview above.
 Dashboards are JSON files in `docker/grafana/dashboards/` loaded by a file-based provisioning provider:
 
 ```yaml
-# docker/grafana/provisioning/dashboards/careguard.yml
+# docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml
 apiVersion: 1
 providers:
-  - name: CareGuard
+  - name: purpose-xyz-careguard
     orgId: 1
     folder: ""
     type: file

@@ -1,6 +1,6 @@
 # Switching Stellar Network at Runtime
 
-CareGuard's MPP client is lazy-constructed on first use and cached for 60 seconds (issue #196).
+purpose-xyz-careguard's MPP client is lazy-constructed on first use and cached for 60 seconds (issue #196).
 This lets you switch between `testnet` and `public` without a full process restart.
 
 ## Procedure
@@ -14,7 +14,7 @@ This lets you switch between `testnet` and `public` without a full process resta
    ```bash
    kill -HUP <PID>
    # or, if using systemd:
-   systemctl kill --signal=SIGHUP careguard
+   systemctl kill --signal=SIGHUP purpose-xyz-careguard
    ```
 
 3. The next call to any MPP-dependent tool (`pay_for_medication`) will construct a fresh

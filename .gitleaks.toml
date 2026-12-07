@@ -1,6 +1,6 @@
-# Gitleaks configuration file with custom rules for CareGuard secrets
+# Gitleaks configuration file with custom rules for purpose-xyz-careguard secrets
 
-title = "CareGuard custom secret patterns"
+title = "purpose-xyz-careguard custom secret patterns"
 
 [[rules]]
 id = "stellar-secret-seed"

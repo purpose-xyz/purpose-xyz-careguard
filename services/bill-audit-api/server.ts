@@ -367,7 +367,7 @@ function createBillAuditApp(payTo: string) {
 
   app.get("/", (_req, res) => {
     res.json({
-      service: "CareGuard Medical Bill Audit API",
+      service: "purpose-xyz-careguard Medical Bill Audit API",
       version: "1.0.0",
       protocol: "x402 on Stellar",
       network: NETWORK,

@@ -1,6 +1,6 @@
 # Game-Day Drill #964: SIGHUP `AGENT_SECRET_KEY` Rotation Under Live Traffic
 
-> **Issue:** [#964](https://github.com/harystyleseze/careguard/issues/964)  
+> **Issue:** [#964](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/964)  
 > **Runbook:** [docs/runbooks/rotate-agent-key.md](../runbooks/rotate-agent-key.md)  
 > **Target Environment:** Staging
 

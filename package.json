@@ -1,5 +1,5 @@
 {
-  "name": "careguard",
+  "name": "purpose-xyz-careguard",
   "version": "1.0.0",
   "description": "AI agent for elderly care financial coordination on Stellar",
   "main": "index.js",

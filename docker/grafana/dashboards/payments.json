@@ -111,9 +111,9 @@
     }
   ],
   "schemaVersion": 39,
-  "tags": ["careguard", "payments"],
+  "tags": ["purpose-xyz-careguard", "payments"],
   "time": { "from": "now-1h", "to": "now" },
-  "title": "CareGuard - Payments",
+  "title": "purpose-xyz-careguard - Payments",
   "uid": "careguard-payments",
   "version": 1
 }

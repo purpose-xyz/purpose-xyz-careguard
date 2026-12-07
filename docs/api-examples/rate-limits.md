@@ -1,6 +1,6 @@
 # API Rate Limits
 
-This guide documents current rate-limit behavior for CareGuard's public
+This guide documents current rate-limit behavior for purpose-xyz-careguard's public
 endpoints — the pharmacy and bill-audit routes most third-party consumers
 integrate against — including the `429` response shape and how to back off
 correctly.
@@ -9,7 +9,7 @@ correctly.
 
 ## Summary
 
-Every rate limiter in CareGuard shares one fixed **60-second window**. There
+Every rate limiter in purpose-xyz-careguard shares one fixed **60-second window**. There
 is no way to change the window length — only the number of requests allowed
 inside it. Limits are enforced per-process, in memory (not shared across
 instances).
@@ -24,7 +24,7 @@ instances).
 | `POST /agent/run` | `agent_run` | 5 | `RATE_LIMIT_AGENT_RUN` |
 | Everything else (fallback) | `default` | 60 | not configurable |
 
-These are the operator-configured defaults for a self-hosted CareGuard
+These are the operator-configured defaults for a self-hosted purpose-xyz-careguard
 instance; a given deployment may run with different values (see "How to
 check the limit that actually applies," below). Source of truth:
 [`shared/rate-limit.ts`](../../shared/rate-limit.ts).
@@ -63,7 +63,7 @@ use the `RateLimit-*` names above.
 ## The 429 error shape
 
 A rate-limited request receives an HTTP `429` with the same JSON error
-envelope used across CareGuard's API (see
+envelope used across purpose-xyz-careguard's API (see
 [`docs/api/error-schema.md`](../api/error-schema.md)):
 
 ```json
@@ -118,7 +118,7 @@ were to the limit and when it resets.
    `/pharmacy/order` call has no side effects — it is always safe to retry
    after the backoff window.
 6. **Limits are per-process**, not per-API-key or per-consumer. If you share
-   a CareGuard instance with other integrations, your effective quota can be
+   a purpose-xyz-careguard instance with other integrations, your effective quota can be
    consumed by traffic that isn't yours — plan for lower effective
    throughput than the table above in a shared deployment.
 
@@ -133,7 +133,7 @@ instance you're integrating with — it always reflects the value the process
 is actually running with:
 
 ```bash
-curl -s -o /dev/null -D - "https://api.careguard.xyz/pharmacy/compare?drug=Lisinopril" | grep -i ratelimit
+curl -s -o /dev/null -D - "https://api.purpose-xyz-careguard.xyz/pharmacy/compare?drug=Lisinopril" | grep -i ratelimit
 ```
 
 ---

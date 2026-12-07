@@ -6,7 +6,7 @@ This runbook details the immediate steps to take if a secret key (such as `AGENT
 
 Never try to just delete the commit or push a fix. Once a secret is pushed, it must be considered compromised.
 
-Refer to [docs/runbooks/rotate-secrets.md](file:///c:/Users/HP/Desktop/Blockchain/DripsWave/careguard/docs/runbooks/rotate-secrets.md) for the rotation instructions for each specific key.
+Refer to [docs/runbooks/rotate-secrets.md](file:///c:/Users/HP/Desktop/Blockchain/purpose-xyz/purpose-xyz-careguard/docs/runbooks/rotate-secrets.md) for the rotation instructions for each specific key.
 
 ## 2. Invalidate the Compromised Keys
 

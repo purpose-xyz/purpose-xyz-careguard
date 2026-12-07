@@ -2,7 +2,7 @@
 
 **Status:** Proposed / Implemented  
 **Date:** 2026-08-27  
-**Issue:** [#1455](https://github.com/harystyleseze/careguard/issues/1455)  
+**Issue:** [#1455](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/1455)  
 
 ---
 

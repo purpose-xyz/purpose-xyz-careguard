@@ -1,6 +1,6 @@
 # Verifying a Payment on stellar.expert — A Guide for Caregivers
 
-CareGuard says every payment is "verifiable on stellar.expert." This guide
+purpose-xyz-careguard says every payment is "verifiable on stellar.expert." This guide
 walks through exactly how to do that, starting from an entry in the
 dashboard's Activity tab and ending on the transaction's page in the
 explorer.
@@ -11,7 +11,7 @@ You don't need any technical or crypto background to follow these steps.
 
 ## Step 1: Open the Activity tab
 
-In the CareGuard dashboard, click the **Activity** tab. You'll see a table
+In the purpose-xyz-careguard dashboard, click the **Activity** tab. You'll see a table
 of past transactions and orders, newest first.
 
 ## Step 2: Find the entry you want to verify
@@ -28,7 +28,7 @@ of three things:
 | What you see | What it means |
 |---|---|
 | A short code like `a1b2c3...9f8e` | A working link — click it to open the transaction on stellar.expert. |
-| `⚠ unverifiable` | The transaction hash could not be captured for this entry. The payment may still have succeeded, but it cannot be checked on-chain from CareGuard. |
+| `⚠ unverifiable` | The transaction hash could not be captured for this entry. The payment may still have succeeded, but it cannot be checked on-chain from purpose-xyz-careguard. |
 | `-` | No transaction hash exists for this entry (for example, an audit or policy event that didn't move money). |
 
 Click the short code to open stellar.expert in a new tab.
@@ -62,10 +62,10 @@ look almost identical.
   `testnet` or `public` right after `/explorer/` is the tell.
 - **Look for a banner.** stellar.expert shows a distinct banner or color
   treatment on testnet pages warning that you're viewing test network data.
-- **Check which network CareGuard is configured for.** By default, CareGuard
+- **Check which network purpose-xyz-careguard is configured for.** By default, purpose-xyz-careguard
   runs on Stellar **testnet** — meaning the USDC and XLM involved are test
   tokens with no real-world value, even though the workflow behaves exactly
-  like it would in production. The link that CareGuard generates for you
+  like it would in production. The link that purpose-xyz-careguard generates for you
   already points at the correct network for your instance, so if you always
   click through from the Activity tab (rather than pasting a hash into
   stellar.expert's search bar by hand), you'll land on the right page
@@ -79,7 +79,7 @@ look almost identical.
 ## If the link doesn't work or the transaction isn't found
 
 - **`⚠ unverifiable` in the Activity tab** — the payment likely still went
-  through (CareGuard would show a `blocked` status otherwise), but the
+  through (purpose-xyz-careguard would show a `blocked` status otherwise), but the
   on-chain hash wasn't captured for that entry. There's nothing to click
   through to verify in this case; treat the dashboard status as the source
   of truth for that entry.
@@ -98,5 +98,5 @@ look almost identical.
 - [Order Confirmation](order-confirmation.md) — what appears right after a
   medication order is placed
 - [Wallet Tab](wallet-tab.md) — the agent's wallet address and balances
-- [Testnet Explained](testnet-explained.md) — why CareGuard uses testnet
+- [Testnet Explained](testnet-explained.md) — why purpose-xyz-careguard uses testnet
   money by default and what that means for you

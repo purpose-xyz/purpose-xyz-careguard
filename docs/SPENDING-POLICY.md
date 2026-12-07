@@ -1,6 +1,6 @@
 # Spending Policy
 
-CareGuard enforces five limits on every payment the agent makes:
+purpose-xyz-careguard enforces five limits on every payment the agent makes:
 
 See also the worked examples in [docs/guides/category-budgets-examples.md](guides/category-budgets-examples.md) for a caregiver-friendly explanation of how the category budgets interact with the overall monthly cap.
 
@@ -33,7 +33,7 @@ SPENDING_TIMEZONE=America/Los_Angeles # Pacific
 SPENDING_TIMEZONE=UTC               # UTC (legacy behavior)
 ```
 
-The default is `America/Phoenix` because it matches the CareGuard caregiver persona and is a fixed UTC−7 offset year-round (Arizona does not observe Daylight Saving Time).
+The default is `America/Phoenix` because it matches the purpose-xyz-careguard caregiver persona and is a fixed UTC−7 offset year-round (Arizona does not observe Daylight Saving Time).
 
 ### Implementation
 
@@ -94,7 +94,7 @@ Limits are validated client-side and server-side:
 
 ## Enforcement Flow
 
-1. **Policy Configuration**: Caregivers configure spending policies via the CareGuard dashboard (e.g., daily limit, monthly budget, approval threshold).
+1. **Policy Configuration**: Caregivers configure spending policies via the purpose-xyz-careguard dashboard (e.g., daily limit, monthly budget, approval threshold).
 2. **Persistence**: The policy is saved to the agent's local filesystem (`data/recipients/<id>/policy.json`).
 3. **Evaluation**: Before executing any payment (e.g., via the Pharmacy API or Bill Audit API), the agent evaluates the requested amount against the current policy using the `checkSpendingPolicy` engine.
 4. **Enforcement**: 
@@ -102,29 +102,29 @@ Limits are validated client-side and server-side:
    - If it exceeds an approval threshold, it enters a `pending` state awaiting caregiver approval.
    - If it exceeds a strict limit (e.g., daily limit), it is rejected.
    
-This enforcement is strictly **server-side**, handled by the CareGuard agent itself before the Stellar transaction is signed.
+This enforcement is strictly **server-side**, handled by the purpose-xyz-careguard agent itself before the Stellar transaction is signed.
 
 ## Trust Model
 
-Currently, CareGuard operates on a trusted-agent model:
-- The caregiver trusts the CareGuard agent to correctly enforce the policy.
+Currently, purpose-xyz-careguard operates on a trusted-agent model:
+- The caregiver trusts the purpose-xyz-careguard agent to correctly enforce the policy.
 - The agent holds the private keys necessary to authorize payments.
 - The underlying Stellar network executes the payments without knowing about the CareGuard-specific spending limits.
 
 ## Threat Model
 
 Because enforcement is server-side, the following threats apply:
-- **Compromised Agent Server**: An attacker who compromises the CareGuard server could bypass the spending policy engine and sign arbitrary transactions using the agent's stored keys.
+- **Compromised Agent Server**: An attacker who compromises the purpose-xyz-careguard server could bypass the spending policy engine and sign arbitrary transactions using the agent's stored keys.
 - **Clock Manipulation**: The daily limit boundary relies on the local server time (or the configured `timezone`). If the server time is manipulated, the agent might reset the daily spending limit prematurely.
 
 ## Current Limitations
 
-- **No On-Chain Enforcement**: The Stellar network and Soroban contracts do not currently enforce these specific CareGuard spending policies on-chain.
+- **No On-Chain Enforcement**: The Stellar network and Soroban contracts do not currently enforce these specific purpose-xyz-careguard spending policies on-chain.
 - **Single Point of Failure**: The agent is responsible for both holding the funds/keys and enforcing the rules.
 
 ## Future Soroban Enforcement Possibilities
 
-To mitigate the current limitations, future versions of CareGuard could migrate policy enforcement directly to Soroban smart contracts:
+To mitigate the current limitations, future versions of purpose-xyz-careguard could migrate policy enforcement directly to Soroban smart contracts:
 - **Smart Wallets**: Deploy a Soroban smart contract as the care recipient's wallet.
 - **On-Chain Policies**: Store the daily/monthly limits and approval thresholds directly in the contract state.
 - **Trustless Enforcement**: The agent would submit payment requests to the contract. The contract would independently evaluate the spending policy and only execute the transfer if the rules are met, eliminating the need to trust the agent server for policy enforcement.

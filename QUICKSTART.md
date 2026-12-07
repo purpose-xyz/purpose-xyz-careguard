@@ -1,6 +1,6 @@
-# CareGuard Quick Start Guide
+# purpose-xyz-careguard Quick Start Guide
 
-Get CareGuard running on Stellar testnet with real x402 and MPP payments.
+Get purpose-xyz-careguard running on Stellar testnet with real x402 and MPP payments.
 
 ---
 
@@ -16,8 +16,8 @@ Get CareGuard running on Stellar testnet with real x402 and MPP payments.
 ## Step 1: Install Dependencies
 
 ```bash
-git clone https://github.com/harystyleseze/careguard
-cd careguard
+git clone https://github.com/purpose-xyz/purpose-xyz-careguard
+cd purpose-xyz-careguard
 npm install --legacy-peer-deps
 ```
 
@@ -154,7 +154,7 @@ selection.
 
 ## Switching LLM Providers
 
-CareGuard works with any OpenAI-compatible API. Change these in `.env`:
+purpose-xyz-careguard works with any OpenAI-compatible API. Change these in `.env`:
 
 **Groq (default):**
 ```

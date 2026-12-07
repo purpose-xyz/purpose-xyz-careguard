@@ -29,7 +29,7 @@
  *
  * Prerequisites:
  *   1. k6 installed
- *   2. CareGuard agent server running (node --import tsx agent/server.ts)
+ *   2. purpose-xyz-careguard agent server running (node --import tsx agent/server.ts)
  *   3. AGENT_API_KEY set (matches the server's AGENT_API_KEY env var)
  *      Skip auth with a server started without AGENT_API_KEY in non-production mode
  */
@@ -218,7 +218,7 @@ export function handleSummary(data) {
 
   return {
     stdout: `
-=== CareGuard Agent SSE Stream Load Test Summary (Issue #804) ===
+=== purpose-xyz-careguard Agent SSE Stream Load Test Summary (Issue #804) ===
 Iterations:                    ${totalIter}
 Success rate:                  ${rate}%
 5xx errors:                    ${fivexx}

@@ -74,10 +74,10 @@ recover the originating request from the run id alone.
 ## Headers to propagate
 
 - **Inbound:** if a caller already has a `requestId` for a logical operation (e.g. a
-  retry, or a request forwarded from another CareGuard service), send it as
+  retry, or a request forwarded from another purpose-xyz-careguard service), send it as
   `X-Request-ID` — `requestContextMiddleware()` will use it instead of generating a
   new one, letting you correlate across service boundaries.
-- **Outbound (gap):** CareGuard's own outbound calls (pharmacy pricing lookups, MPP
+- **Outbound (gap):** purpose-xyz-careguard's own outbound calls (pharmacy pricing lookups, MPP
   payment requests) do not currently send `X-Request-ID` downstream. Closing this gap
   would mean threading `getRequestId()` into the `fetch()`/`mppClient.fetch()` calls in
   `agent/tools.ts` as an `X-Request-ID` header — tracked as a follow-up, not done here.

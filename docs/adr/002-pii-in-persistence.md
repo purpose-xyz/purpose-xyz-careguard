@@ -2,13 +2,13 @@
 
 **Status:** Accepted  
 **Date:** 2026-06-29  
-**Issues:** [#XXX](https://github.com/harystyleseze/careguard/issues/XXX)
+**Issues:** [#XXX](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/XXX)
 
 ---
 
 ## Context
 
-CareGuard persists spending data, transaction logs, and policies to flat JSON/JSONL files under `data/`:
+purpose-xyz-careguard persists spending data, transaction logs, and policies to flat JSON/JSONL files under `data/`:
 
 | File | Contents |
 |------|----------|

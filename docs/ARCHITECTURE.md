@@ -1,6 +1,6 @@
-# CareGuard Architecture
+# purpose-xyz-careguard Architecture
 
-This document explains the runtime flow, module boundaries, integrations, and core data shapes used by CareGuard.
+This document explains the runtime flow, module boundaries, integrations, and core data shapes used by purpose-xyz-careguard.
 
 ## Runtime Flow
 

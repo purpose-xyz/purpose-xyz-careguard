@@ -1,12 +1,12 @@
 # Agent Pause and Resume — A Guide for Caregivers
 
-This guide explains what happens when the CareGuard agent pauses due to low wallet balance, what you should do, and how to get it running again.
+This guide explains what happens when the purpose-xyz-careguard agent pauses due to low wallet balance, what you should do, and how to get it running again.
 
 ---
 
 ## What the agent does
 
-The CareGuard agent automatically compares medication prices, audits bills, checks drug interactions, and makes payments on your behalf. To do this, it needs funds in its Stellar wallet.
+The purpose-xyz-careguard agent automatically compares medication prices, audits bills, checks drug interactions, and makes payments on your behalf. To do this, it needs funds in its Stellar wallet.
 
 When the wallet balance drops too low, the agent **pauses** to avoid failed transactions. It will not attempt any payments or API queries until you top up the wallet and resume it.
 
@@ -114,6 +114,6 @@ If the wallet tab shows an error loading balances, click the **Retry** button.
 ## Related reading
 
 - [Wallet Tab Guide](wallet-tab.md) — understanding the wallet display
-- [Testnet Explained](testnet-explained.md) — why CareGuard uses testnet money
+- [Testnet Explained](testnet-explained.md) — why purpose-xyz-careguard uses testnet money
 - [Getting Started](getting-started-caregiver.md) — full setup walkthrough
 - [Spending Policy](spending-policy-for-caregivers.md) — configuring spending limits

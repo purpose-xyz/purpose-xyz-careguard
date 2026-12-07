@@ -1,4 +1,4 @@
-# Pre-commit configuration for CareGuard secret scanning
+# Pre-commit configuration for purpose-xyz-careguard secret scanning
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2

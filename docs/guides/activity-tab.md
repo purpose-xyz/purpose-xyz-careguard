@@ -1,7 +1,7 @@
 # Activity Tab — A Guide for Caregivers
 
-This guide explains what you see on the **Activity tab** of the CareGuard dashboard: the live agent log, the transaction and audit timeline, and how to verify any entry on the Stellar blockchain.
-This guide explains what you see on the **Activity tab** of the CareGuard
+This guide explains what you see on the **Activity tab** of the purpose-xyz-careguard dashboard: the live agent log, the transaction and audit timeline, and how to verify any entry on the Stellar blockchain.
+This guide explains what you see on the **Activity tab** of the purpose-xyz-careguard
 dashboard: the agent log, the transaction and order history, and how to dig
 deeper into any individual entry.
 
@@ -58,7 +58,7 @@ Audit rows show the **actor** (who or what triggered the event) in the status co
 
 ## Verifying a transaction on stellar.expert
 
-Every settled transaction shows a short transaction hash under **Stellar Tx** — this is your receipt, independent of anything CareGuard tells you. Because it's on a public blockchain, you can verify it yourself:
+Every settled transaction shows a short transaction hash under **Stellar Tx** — this is your receipt, independent of anything purpose-xyz-careguard tells you. Because it's on a public blockchain, you can verify it yourself:
 
 1. Find the row for the transaction you want to check in the Activity table.
 2. Look at the **Stellar Tx** column. If you see a shortened hash (like `a1b2c3...e5f6`), the payment was verified and settled on-chain.
@@ -68,7 +68,7 @@ Every settled transaction shows a short transaction hash under **Stellar Tx** �
    - The **destination address** matches the pharmacy, biller, or service you expect.
    - The transaction status is **Successful**.
 
-If you'd rather look it up manually, copy the full hash (hover over the link to see it, or use "Copy error" style inspection in your browser) and paste it into the search bar at [stellar.expert](https://stellar.expert). Search transaction hashes on the correct network — Testnet or Public (Mainnet) — matching whichever network your CareGuard instance is configured for. See [Testnet Explained](testnet-explained.md) if you're not sure which one you're on.
+If you'd rather look it up manually, copy the full hash (hover over the link to see it, or use "Copy error" style inspection in your browser) and paste it into the search bar at [stellar.expert](https://stellar.expert). Search transaction hashes on the correct network — Testnet or Public (Mainnet) — matching whichever network your purpose-xyz-careguard instance is configured for. See [Testnet Explained](testnet-explained.md) if you're not sure which one you're on.
 
 ### If the Stellar Tx column shows "unverifiable"
 
@@ -93,7 +93,7 @@ If you need to find a specific transaction quickly, downloading the report and u
 ## Clearing history
 
 - **Clear Log** only clears the live agent log panel (the terminal-style feed). It does not delete any transactions or audit events.
-- **Reset** (in red) is destructive: it permanently deletes all transactions, the agent log, and all audit results for this care recipient. CareGuard asks you to confirm before this happens, and the confirmation dialog tells you exactly how many transactions will be lost. This cannot be undone — use it only if you intend to start fresh.
+- **Reset** (in red) is destructive: it permanently deletes all transactions, the agent log, and all audit results for this care recipient. purpose-xyz-careguard asks you to confirm before this happens, and the confirmation dialog tells you exactly how many transactions will be lost. This cannot be undone — use it only if you intend to start fresh.
 The Activity tab is organized into two parts:
 
 ### 1. Agent log

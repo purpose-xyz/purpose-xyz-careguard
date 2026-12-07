@@ -1,12 +1,12 @@
-# Getting Started with CareGuard — A Guide for Caregivers
+# Getting Started with purpose-xyz-careguard — A Guide for Caregivers
 
-This guide walks you through setting up CareGuard for the first time. You do not need any technical background — just a web browser and a few minutes.
+This guide walks you through setting up purpose-xyz-careguard for the first time. You do not need any technical background — just a web browser and a few minutes.
 
 ---
 
-## What CareGuard does
+## What purpose-xyz-careguard does
 
-CareGuard is an AI agent that helps you manage healthcare spending for a loved one. It:
+purpose-xyz-careguard is an AI agent that helps you manage healthcare spending for a loved one. It:
 
 - compares medication prices across pharmacies
 - catches billing mistakes before you pay a hospital bill
@@ -20,7 +20,7 @@ The agent holds a digital wallet and can make payments on your behalf — but on
 
 ## Step 1: Open the dashboard
 
-After CareGuard is set up and running, open the dashboard in your web browser:
+After purpose-xyz-careguard is set up and running, open the dashboard in your web browser:
 
 ```
 http://localhost:3000
@@ -131,7 +131,7 @@ The agent does not make any payments without your knowledge. If a payment requir
 - [Glossary](glossary.md) — plain-language definitions of x402, USDC, testnet, spending policy, and other terms
 - [Spending Policy for Caregivers](spending-policy-for-caregivers.md) — understanding the Policy tab
 - [Category Budget Examples](category-budgets-examples.md) — worked examples of budget configurations
-- [Testnet Explained](testnet-explained.md) — why CareGuard uses testnet money
+- [Testnet Explained](testnet-explained.md) — why purpose-xyz-careguard uses testnet money
 - [What It Costs](what-it-costs.md) — the agent's own operating costs versus real payments
 - [Managing Multiple Care Recipients](multiple-care-recipients.md) — current support and limitations
 - [FAQ](faq.md) — common questions and answers

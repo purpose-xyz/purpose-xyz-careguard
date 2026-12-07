@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "CareGuard",
+    "title": "purpose-xyz-careguard",
     "subtitle": "Agente de Salud con IA en Stellar"
   },
   "status": {
@@ -83,13 +83,13 @@
     "showAll": "Mostrar todo",
     "sortByOvercharge": "Ordenar por sobrecargo",
     "sortDefault": "Orden predeterminado",
-    "notAudited": "CareGuard revisa las facturas del hospital línea por línea para detectar cobros excesivos y errores antes de pagar.",
+    "notAudited": "purpose-xyz-careguard revisa las facturas del hospital línea por línea para detectar cobros excesivos y errores antes de pagar.",
     "runAudit": "Auditar una factura del hospital",
     "runAuditHint": "Tarda alrededor de un minuto — se ejecuta desde la pestaña Resumen."
   },
   "policy": {
     "title": "Política de Gastos para Rosa",
-    "description": "Estos límites son implementados por el agente CareGuard en el servidor antes de cada pago.",
+    "description": "Estos límites son implementados por el agente purpose-xyz-careguard en el servidor antes de cada pago.",
     "dailyLimit": "Límite Diario ($)",
     "monthlyLimit": "Límite Mensual ($)",
     "medicationBudget": "Presupuesto Mensual Medicamentos ($)",
@@ -174,7 +174,7 @@
     "notConnected": "No conectado"
   },
   "pdf": {
-    "careguard": "CareGuard",
+    "purpose-xyz-careguard": "purpose-xyz-careguard",
     "subtitle": "Agente de Salud con IA en Stellar",
     "billAudit": "Informe de Auditoría de Factura Médica",
     "medication": "Informe de Comparación de Precios",

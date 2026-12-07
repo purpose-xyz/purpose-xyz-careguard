@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This document evaluates the architectural placement and structural design of `shared/verify-webhook.ts` (and its test suite `shared/__tests__/verify-webhook.test.ts`) within the `careguard` repository.
+This document evaluates the architectural placement and structural design of `shared/verify-webhook.ts` (and its test suite `shared/__tests__/verify-webhook.test.ts`) within the `purpose-xyz-careguard` repository.
 
 We perform a consumer analysis, evaluate the trade-offs of **Generalize-in-Place** versus **Relocate-to-Consumer**, detail the architectural design decisions, and specify the migration plan.
 
@@ -14,10 +14,10 @@ A comprehensive search of the codebase for references to `verify-webhook.ts` and
 
 | Reference Location | File Path | Usage Details / Type |
 |---|---|---|
-| Sole Operational Consumer | [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts#L51) | Express middleware mounting for `POST /webhooks/stellar/deposit`. |
-| Unit Test Suite | [`shared/__tests__/verify-webhook.test.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/__tests__/verify-webhook.test.ts) | Complete unit test coverage for headers, timing, signature verification, and replay cache. |
-| Operational Documentation | [`docs/runbooks/webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/webhook-secret-rotation.md) | Emergency and routine runbook for secret rotation. |
-| Operational Documentation | [`docs/runbooks/redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/redis-down.md) | Incident response runbook for Redis cache degradation. |
+| Sole Operational Consumer | [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts#L51) | Express middleware mounting for `POST /webhooks/stellar/deposit`. |
+| Unit Test Suite | [`shared/__tests__/verify-webhook.test.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/__tests__/verify-webhook.test.ts) | Complete unit test coverage for headers, timing, signature verification, and replay cache. |
+| Operational Documentation | [`docs/runbooks/webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/webhook-secret-rotation.md) | Emergency and routine runbook for secret rotation. |
+| Operational Documentation | [`docs/runbooks/redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/redis-down.md) | Incident response runbook for Redis cache degradation. |
 
 **Key Finding:** `shared/verify-webhook.ts` currently has **exactly one operational consumer**: the `agent/server.ts` microservice (specifically guarding `POST /webhooks/stellar/deposit`).
 
@@ -28,8 +28,8 @@ A comprehensive search of the codebase for references to `verify-webhook.ts` and
 ### Option A: Relocate-to-Consumer (`agent/middleware/verify-webhook.ts`)
 - **Pros:** Keeps `shared/` lean and limited to multi-consumer primitives (`logger`, `redis`, `cors`, `rate-limit`).
 - **Cons:**
-  1. **Future Inbound Integration Churn:** CareGuard's roadmap includes additional inbound webhook consumers (e.g. payment provider callbacks, healthcare provider notifications, pharmacy status updates). Relocating to `agent/` forces future microservices (`pharmacy-payment`, `bill-audit-api`) to either duplicate code or cross-import from `agent/`.
-  2. **Documentation & Runbook Churn:** High impact on operational runbooks ([`webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/webhook-secret-rotation.md) and [`redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/redis-down.md)) which reference `shared/verify-webhook.ts` as the standard security barrier for webhook ingress.
+  1. **Future Inbound Integration Churn:** purpose-xyz-careguard's roadmap includes additional inbound webhook consumers (e.g. payment provider callbacks, healthcare provider notifications, pharmacy status updates). Relocating to `agent/` forces future microservices (`pharmacy-payment`, `bill-audit-api`) to either duplicate code or cross-import from `agent/`.
+  2. **Documentation & Runbook Churn:** High impact on operational runbooks ([`webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/webhook-secret-rotation.md) and [`redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/redis-down.md)) which reference `shared/verify-webhook.ts` as the standard security barrier for webhook ingress.
 
 ### Option B: Generalize-in-Place (Chosen Decision)
 - **Decision:** **Generalize-in-Place within `shared/verify-webhook.ts`**.
@@ -99,11 +99,11 @@ export interface WebhookVerificationConfig {
 ## 5. Migration & Compatibility Plan
 
 1. **Backwards Compatibility:**
-   - Retain standard export `verifyWebhook(opts?: WebhookVerificationConfig)` so existing callers like [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts) require zero breaking interface changes.
+   - Retain standard export `verifyWebhook(opts?: WebhookVerificationConfig)` so existing callers like [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts) require zero breaking interface changes.
 2. **Test File Preservation:**
    - `shared/__tests__/verify-webhook.test.ts` remains in `shared/__tests__/` and will be augmented to cover both generic primitives (`verifyHmacSignature`) and standard middleware behavior.
 3. **Documentation:**
-   - Runbooks [`webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/webhook-secret-rotation.md) and [`redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/redis-down.md) maintain exact file path alignment.
+   - Runbooks [`webhook-secret-rotation.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/webhook-secret-rotation.md) and [`redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/redis-down.md) maintain exact file path alignment.
 
 ---
 
@@ -111,9 +111,9 @@ export interface WebhookVerificationConfig {
 
 ## Executive Summary
 
-This RFC addresses issue #1453 by proposing a clean architecture refactoring for [`shared/notifications.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/notifications.ts). 
+This RFC addresses issue #1453 by proposing a clean architecture refactoring for [`shared/notifications.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/notifications.ts). 
 
-Currently, `shared/notifications.ts` mixes notification dispatching logic with inline channel implementations (Slack HTTP webhooks, Resend/Postmark email APIs, and Twilio SMS). As new channels or async delivery mechanisms are added, modifying `notifications.ts` creates high churn for all importing modules (such as [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/tools.ts), [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts), and [`shared/wallet-balance.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/wallet-balance.ts)).
+Currently, `shared/notifications.ts` mixes notification dispatching logic with inline channel implementations (Slack HTTP webhooks, Resend/Postmark email APIs, and Twilio SMS). As new channels or async delivery mechanisms are added, modifying `notifications.ts` creates high churn for all importing modules (such as [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/tools.ts), [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts), and [`shared/wallet-balance.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/wallet-balance.ts)).
 
 This design extracts a pluggable `NotificationChannel` interface and a `ChannelRegistry`, transforming `notify()` into a thin, decoupled dispatcher.
 
@@ -126,14 +126,14 @@ A search across the codebase identified the following operational call sites for
 
 | Call Site File | Trigger Context | Notification Level | Target Channel |
 |---|---|---|---|
-| [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/tools.ts#L80) | Spending policy limit warning/exceeded | `warning` / `critical` | Default (`all`) |
-| [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/tools.ts) | Medication adherence missed/flagged alerts | `warning` | Default (`all`) |
-| [`shared/wallet-balance.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/wallet-balance.ts) | Low Stellar wallet balance alert | `warning` / `critical` | Default (`all`) |
-| [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts#L325) | Caregiver agent pause/resume status events | `info` / `warning` | Default (`all`) |
-| [`docs/runbooks/wallet-low.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/wallet-low.md) | Documented operational alert trigger | `warning` | Default (`all`) |
+| [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/tools.ts#L80) | Spending policy limit warning/exceeded | `warning` / `critical` | Default (`all`) |
+| [`agent/tools.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/tools.ts) | Medication adherence missed/flagged alerts | `warning` | Default (`all`) |
+| [`shared/wallet-balance.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/wallet-balance.ts) | Low Stellar wallet balance alert | `warning` / `critical` | Default (`all`) |
+| [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts#L325) | Caregiver agent pause/resume status events | `info` / `warning` | Default (`all`) |
+| [`docs/runbooks/wallet-low.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/wallet-low.md) | Documented operational alert trigger | `warning` | Default (`all`) |
 
 ### Current Delivery Mechanisms
-Currently, [`shared/notifications.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/notifications.ts) contains monolithically coupled functions:
+Currently, [`shared/notifications.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/notifications.ts) contains monolithically coupled functions:
 - `sendSlack(n)`: Directly calls `fetch(SLACK_WEBHOOK_URL, ...)`
 - `sendEmail(n)`: Calls `fetch("https://api.resend.com/emails", ...)` or `fetch("https://api.postmarkapp.com/email", ...)`
 - `sendSms(n)`: Formats Basic Auth and calls `fetch("https://api.twilio.com/...", ...)`
@@ -232,11 +232,11 @@ To avoid refactoring any existing call sites across `agent/tools.ts`, `agent/ser
 
 ## Executive Summary
 
-This RFC addresses issue #1445 by proposing an architectural design to scale [`shared/agent-queue.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/agent-queue.ts) across multi-instance deployments using Redis.
+This RFC addresses issue #1445 by proposing an architectural design to scale [`shared/agent-queue.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/agent-queue.ts) across multi-instance deployments using Redis.
 
 Currently, `AgentQueue` maintains `activeCount` and `queue` as in-process private fields on a single module-level singleton. In multi-replica deployments (e.g. horizontally scaled Docker/Render containers), concurrency (`AGENT_CONCURRENCY`) and queue capacity (`MAX_QUEUE_SIZE`) are enforced per-process rather than cluster-wide. Running 2 replicas silently doubles allowed concurrent execution and queue limits.
 
-This proposal transitions `AgentQueue` to a distributed, Redis-backed concurrency and queue control mechanism built on top of [`shared/redis.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/redis.ts).
+This proposal transitions `AgentQueue` to a distributed, Redis-backed concurrency and queue control mechanism built on top of [`shared/redis.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/redis.ts).
 
 ---
 
@@ -253,7 +253,7 @@ This proposal transitions `AgentQueue` to a distributed, Redis-backed concurrenc
 
 ### Architectural Design
 
-The Redis-backed design uses atomic Lua scripts and key structures in [`shared/redis.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/redis.ts) to enforce cluster-wide limits:
+The Redis-backed design uses atomic Lua scripts and key structures in [`shared/redis.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/redis.ts) to enforce cluster-wide limits:
 
 ```
 Keys:
@@ -269,7 +269,7 @@ Keys:
    - Check active cluster concurrency count ($C_{\text{active}}$) via Redis `SCARD agent_queue:active`.
 2. **HTTP 429 Threshold**:
    - If $L_{\text{wait}} \ge \text{MAX\_QUEUE\_SIZE}$, throw an Error with properties `status = 429` and `retryAfter = 10`.
-   - The Express route handler in [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts) catches this error and returns HTTP 429 with header `Retry-After: 10`.
+   - The Express route handler in [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts) catches this error and returns HTTP 429 with header `Retry-After: 10`.
 
 ---
 
@@ -284,7 +284,7 @@ To ensure accurate Prometheus metrics across replicas:
 
 ## 4. Redis Unavailability & Fallback Behavior
 
-In alignment with CareGuard's degraded resilience design (see [`docs/runbooks/redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/docs/runbooks/redis-down.md)):
+In alignment with purpose-xyz-careguard's degraded resilience design (see [`docs/runbooks/redis-down.md`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/docs/runbooks/redis-down.md)):
 - If `REDIS_URL` is unset or Redis is unreachable, `AgentQueue` gracefully degrades to the current **in-process Map/Array queue fallback**.
 - A warning log (`"REDIS_URL unavailable — degrading AgentQueue to in-process local state"`) is emitted.
 - Job processing remains 100% functional on single-instance setups without throwing fatal crashes.
@@ -306,7 +306,7 @@ In alignment with CareGuard's degraded resilience design (see [`docs/runbooks/re
 1. **Phase 1: Feature Flag Integration**:
    - Introduce `AGENT_QUEUE_REDIS_ENABLED` flag (default `true` when `REDIS_URL` is configured).
 2. **Phase 2: Transparent Backward Compatibility**:
-   - Preserve `agentQueue.enqueue(execute)` signature so no changes are needed in [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts).
+   - Preserve `agentQueue.enqueue(execute)` signature so no changes are needed in [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts).
 3. **Rollback Path**:
    - If Redis issues occur in production, setting `AGENT_QUEUE_REDIS_ENABLED=false` immediately reverts execution to the in-memory queue fallback without requiring code redeployments.
 
@@ -316,11 +316,11 @@ In alignment with CareGuard's degraded resilience design (see [`docs/runbooks/re
 
 ## Executive Summary
 
-This RFC addresses issue #1442 by proposing a standardized, shared error-response envelope across all 6 CareGuard server entrypoints: [`server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/server.ts), [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts), [`services/pharmacy-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/pharmacy-api/server.ts), [`services/bill-audit-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/bill-audit-api/server.ts), [`services/drug-interaction-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/drug-interaction-api/server.ts), and [`services/pharmacy-payment/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/pharmacy-payment/server.ts).
+This RFC addresses issue #1442 by proposing a standardized, shared error-response envelope across all 6 purpose-xyz-careguard server entrypoints: [`server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/server.ts), [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts), [`services/pharmacy-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/pharmacy-api/server.ts), [`services/bill-audit-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/bill-audit-api/server.ts), [`services/drug-interaction-api/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/drug-interaction-api/server.ts), and [`services/pharmacy-payment/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/pharmacy-payment/server.ts).
 
-Currently, each server formats ad-hoc error JSON objects (e.g. `{ error: string }`, `{ message: string }`, or `{ issues: ZodIssue[] }`), forcing clients like [`dashboard/src/hooks/use-agent-state.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/dashboard/src/hooks/use-agent-state.ts) to write brittle, multi-case parsing logic.
+Currently, each server formats ad-hoc error JSON objects (e.g. `{ error: string }`, `{ message: string }`, or `{ issues: ZodIssue[] }`), forcing clients like [`dashboard/src/hooks/use-agent-state.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/dashboard/src/hooks/use-agent-state.ts) to write brittle, multi-case parsing logic.
 
-This proposal introduces a unified `ApiErrorResponse` type in [`shared/types.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/types.ts) and a central Express `errorHandler` middleware.
+This proposal introduces a unified `ApiErrorResponse` type in [`shared/types.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/types.ts) and a central Express `errorHandler` middleware.
 
 ---
 
@@ -330,18 +330,18 @@ An audit of error responses across all 6 entrypoints revealed significant fragme
 
 | Server Entrypoint | Current Error Shape(s) | Example Trigger Context |
 |---|---|---|
-| [`server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/server.ts) | `{ error: string }`, `{ error: string, limit: number }` | Body size limits, agent validation |
-| [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/agent/server.ts) | `{ error: string }`, `{ error: string, issues: ZodIssue[] }` | Zod policy validation, rate limits, spending policy block |
-| [`services/pharmacy-api`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/pharmacy-api/server.ts) | `{ error: string }`, `{ message: string }` | Unknown drug, missing query param |
-| [`services/bill-audit-api`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/bill-audit-api/server.ts) | `{ error: string }`, `{ details: string[] }` | Bill line-item audit validation failure |
-| [`services/drug-interaction-api`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/drug-interaction-api/server.ts) | `{ error: string }` | Invalid drug query parameters |
-| [`services/pharmacy-payment`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/services/pharmacy-payment/server.ts) | `{ error: string }`, `{ status: "rejected", error: string }` | Payment failure, stock unavailable |
+| [`server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/server.ts) | `{ error: string }`, `{ error: string, limit: number }` | Body size limits, agent validation |
+| [`agent/server.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/agent/server.ts) | `{ error: string }`, `{ error: string, issues: ZodIssue[] }` | Zod policy validation, rate limits, spending policy block |
+| [`services/pharmacy-api`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/pharmacy-api/server.ts) | `{ error: string }`, `{ message: string }` | Unknown drug, missing query param |
+| [`services/bill-audit-api`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/bill-audit-api/server.ts) | `{ error: string }`, `{ details: string[] }` | Bill line-item audit validation failure |
+| [`services/drug-interaction-api`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/drug-interaction-api/server.ts) | `{ error: string }` | Invalid drug query parameters |
+| [`services/pharmacy-payment`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/services/pharmacy-payment/server.ts) | `{ error: string }`, `{ status: "rejected", error: string }` | Payment failure, stock unavailable |
 
 ---
 
 ## 2. Standardized `ApiErrorResponse` Type Definition
 
-Defined in [`shared/types.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/shared/types.ts):
+Defined in [`shared/types.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/shared/types.ts):
 
 ```typescript
 export const ApiErrorResponseSchema = z.object({
@@ -421,7 +421,7 @@ To maintain domain clarity, specific operational errors map onto structured erro
 
 ## 5. Migration Strategy & Client Backward Compatibility Window
 
-To avoid breaking existing consumers (such as [`dashboard/src/hooks/use-agent-state.ts`](file:///c:/Users/PAB-NETWORK/Documents/Grantfox/careguard/dashboard/src/hooks/use-agent-state.ts)):
+To avoid breaking existing consumers (such as [`dashboard/src/hooks/use-agent-state.ts`](file:///c:/Users/PAB-NETWORK/Documents/purpose-xyz/purpose-xyz-careguard/dashboard/src/hooks/use-agent-state.ts)):
 
 1. **Envelope Normalizer Helper in Dashboard**:
    - `dashboard` clients parse error payloads using a dual-reader helper that checks for `response.error` first, maintaining 100% compatibility during rollout.

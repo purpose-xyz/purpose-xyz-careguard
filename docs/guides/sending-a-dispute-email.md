@@ -1,6 +1,6 @@
 # Sending a generated dispute email
 
-When CareGuard audits a medical bill and finds errors, the **Bills** tab can generate a
+When purpose-xyz-careguard audits a medical bill and finds errors, the **Bills** tab can generate a
 ready-to-send dispute letter for you. This guide explains exactly what that feature does,
 what it does *not* do, and how you actually get the letter to the provider.
 
@@ -26,7 +26,7 @@ This guide is about the **Email Text** button.
 
 ## What happens when you click "Email Text"
 
-1. CareGuard builds a dispute letter from the audit result. It includes:
+1. purpose-xyz-careguard builds a dispute letter from the audit result. It includes:
    - the care recipient's name and the facility name
    - every line item the audit flagged as an error (description, CPT code, amount charged,
      the fair-market rate, and what was wrong)
@@ -41,7 +41,7 @@ This guide is about the **Email Text** button.
 
 - **Finding the errors.** The audit compares each charge against CMS Medicare fair-market
   rates and flags overcharges, duplicates, and upcoding.
-- **Drafting the letter.** CareGuard writes the dispute text for you, formatted and
+- **Drafting the letter.** purpose-xyz-careguard writes the dispute text for you, formatted and
   addressed to the facility's billing department, listing each disputed line item with the
   fair rate beside it.
 - **Formatting it for email.** The new tab contains clean HTML you can select and paste
@@ -49,14 +49,14 @@ This guide is about the **Email Text** button.
 
 ## What is NOT automated
 
-- **CareGuard does not send the email.** There is no outbox, no mail server, no send
+- **purpose-xyz-careguard does not send the email.** There is no outbox, no mail server, no send
   button. The agent never contacts the provider.
-- **CareGuard does not know the provider's email address.** You supply it.
+- **purpose-xyz-careguard does not know the provider's email address.** You supply it.
 - **The signature is a placeholder.** The generated letter is signed with a sample name.
   Replace it with your own name before sending.
 - **No attachments are added.** If you want to include the PDF audit report as evidence,
   attach it yourself.
-- **No follow-up, tracking, or negotiation.** CareGuard does not confirm delivery, chase a
+- **No follow-up, tracking, or negotiation.** purpose-xyz-careguard does not confirm delivery, chase a
   response, or handle any back-and-forth with the billing department.
 - **This is not legal advice.** The letter is a starting template for a billing dispute.
 

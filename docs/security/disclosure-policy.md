@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This policy defines how CareGuard receives and responds to vulnerability reports.
+This policy defines how purpose-xyz-careguard receives and responds to vulnerability reports.
 It covers acknowledgement, triage, fix, and public disclosure timelines.
 
 ## Severity levels

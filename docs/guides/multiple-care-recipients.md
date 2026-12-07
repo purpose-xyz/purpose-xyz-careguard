@@ -1,10 +1,10 @@
 # Managing multiple care recipients
 
 Some caregivers look after more than one person — two parents, a parent and an in-law, a
-relative and a neighbor. This guide explains what CareGuard supports today and what it does
+relative and a neighbor. This guide explains what purpose-xyz-careguard supports today and what it does
 not.
 
-**Short version:** CareGuard can store more than one care recipient and the dashboard can
+**Short version:** purpose-xyz-careguard can store more than one care recipient and the dashboard can
 switch between them, but only after a second recipient has been added through the API.
 There is currently **no button in the dashboard to add a care recipient**, and spending
 limits and activity history are **shared across all recipients**, not tracked separately
@@ -69,7 +69,7 @@ curl -X POST http://localhost:3004/recipients \
 The dashboard reads this list on load. Add a recipient with `POST /recipients`, reload the
 dashboard, and the switcher dropdown appears.
 
-CareGuard ships seeded with one recipient, **Rosa Garcia**, so the switcher is hidden until
+purpose-xyz-careguard ships seeded with one recipient, **Rosa Garcia**, so the switcher is hidden until
 you add at least one more.
 
 ---
@@ -78,7 +78,7 @@ you add at least one more.
 
 - **No "Add care recipient" screen in the dashboard.** The only way to add a recipient is
   the `POST /recipients` API call shown above. Non-technical caregivers will need help from
-  whoever set up their CareGuard instance.
+  whoever set up their purpose-xyz-careguard instance.
 - **No editing or deleting recipients through the API.** There is no `PUT` or `DELETE` on
   `/recipients`. The **Settings** tab can edit the *active* recipient's profile fields, but
   there is no way to remove a recipient once created.
@@ -96,7 +96,7 @@ you add at least one more.
 ## Practical guidance
 
 - If you manage two people and want their budgets and activity kept fully separate, run a
-  **separate CareGuard instance per person** for now. One shared instance mixes their
+  **separate purpose-xyz-careguard instance per person** for now. One shared instance mixes their
   spending and history.
 - If a shared budget and combined history are acceptable, add the second recipient with
   `POST /recipients` and use the header dropdown to switch context before starting a task.
@@ -108,6 +108,6 @@ you add at least one more.
 
 ## Related reading
 
-- [Getting Started with CareGuard](getting-started-caregiver.md) — first-time setup
+- [Getting Started with purpose-xyz-careguard](getting-started-caregiver.md) — first-time setup
 - [Spending Policy Settings](spending-policy-for-caregivers.md) — how the shared limits work
 - [Glossary](glossary.md) — caregiver token, spending policy, and other terms

@@ -1,6 +1,6 @@
 # SLOs and Error Budgets
 
-Quantitative targets for CareGuard's core user journeys, derived from the metrics in
+Quantitative targets for purpose-xyz-careguard's core user journeys, derived from the metrics in
 [`shared/metrics.ts`](../../shared/metrics.ts) and cataloged in
 [metrics-catalog.md](./metrics-catalog.md). These targets are the basis for alerting
 thresholds and release-freeze decisions.
@@ -57,7 +57,7 @@ this doc is the source of truth for the *targets* those rules should enforce.
 Pre-aggregated series for these SLIs (success/error ratios at 5m/1h/6h/3d windows,
 so dashboards and alerts don't recompute the raw counters on every query) are defined
 in [`docker/prometheus/recording-rules.yml`](../../docker/prometheus/recording-rules.yml),
-following the `careguard:<sli>:<kind>_rate<window>` naming convention.
+following the `purpose-xyz-careguard:<sli>:<kind>_rate<window>` naming convention.
 
 ## Retention
 

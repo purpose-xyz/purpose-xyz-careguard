@@ -1,13 +1,13 @@
-# CareGuard Deployment
+# purpose-xyz-careguard Deployment
 
-This is the production deployment guide for CareGuard.
+This is the production deployment guide for purpose-xyz-careguard.
 
 ## Dashboard (Vercel)
 
 1. Import the repository in Vercel.
 2. Set project root to `dashboard`.
 3. Configure environment variable:
-   - `NEXT_PUBLIC_API_URL` = your deployed CareGuard API base URL.
+   - `NEXT_PUBLIC_API_URL` = your deployed purpose-xyz-careguard API base URL.
 4. Deploy.
 
 ## Backend

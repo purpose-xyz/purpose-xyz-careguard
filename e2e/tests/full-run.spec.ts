@@ -210,7 +210,7 @@ test.describe("Full agent run from dashboard", () => {
   });
 
   test("dashboard loads and shows Rosa Garcia", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: "CareGuard" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "purpose-xyz-careguard" })).toBeVisible();
     await expect(page.getByText("Rosa Garcia")).toBeVisible();
   });
 

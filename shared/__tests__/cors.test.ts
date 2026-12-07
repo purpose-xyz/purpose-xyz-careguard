@@ -38,18 +38,18 @@ function buildApp(nodeEnv: string, allowedOrigins?: string) {
 
 describe("createCorsMiddleware — production mode", () => {
   it("sets Access-Control-Allow-Origin for an allowed origin", async () => {
-    const app = buildApp("production", "https://app.careguard.io");
+    const app = buildApp("production", "https://app.purpose-xyz-careguard.io");
     const res = await supertest(app)
       .get("/test")
-      .set("Origin", "https://app.careguard.io");
+      .set("Origin", "https://app.purpose-xyz-careguard.io");
 
     expect(res.headers["access-control-allow-origin"]).toBe(
-      "https://app.careguard.io",
+      "https://app.purpose-xyz-careguard.io",
     );
   });
 
   it("omits Access-Control-Allow-Origin for a disallowed origin", async () => {
-    const app = buildApp("production", "https://app.careguard.io");
+    const app = buildApp("production", "https://app.purpose-xyz-careguard.io");
     const res = await supertest(app)
       .get("/test")
       .set("Origin", "https://evil.example.com");
@@ -60,38 +60,38 @@ describe("createCorsMiddleware — production mode", () => {
   it("allows multiple origins from comma-separated ALLOWED_ORIGINS", async () => {
     const app = buildApp(
       "production",
-      "https://app.careguard.io,https://staging.careguard.io",
+      "https://app.purpose-xyz-careguard.io,https://staging.purpose-xyz-careguard.io",
     );
 
     const res1 = await supertest(app)
       .get("/test")
-      .set("Origin", "https://app.careguard.io");
+      .set("Origin", "https://app.purpose-xyz-careguard.io");
     expect(res1.headers["access-control-allow-origin"]).toBe(
-      "https://app.careguard.io",
+      "https://app.purpose-xyz-careguard.io",
     );
 
     const res2 = await supertest(app)
       .get("/test")
-      .set("Origin", "https://staging.careguard.io");
+      .set("Origin", "https://staging.purpose-xyz-careguard.io");
     expect(res2.headers["access-control-allow-origin"]).toBe(
-      "https://staging.careguard.io",
+      "https://staging.purpose-xyz-careguard.io",
     );
   });
 
   it("allows preflight OPTIONS for an allowed origin", async () => {
-    const app = buildApp("production", "https://app.careguard.io");
+    const app = buildApp("production", "https://app.purpose-xyz-careguard.io");
     const res = await supertest(app)
       .options("/test")
-      .set("Origin", "https://app.careguard.io")
+      .set("Origin", "https://app.purpose-xyz-careguard.io")
       .set("Access-Control-Request-Method", "GET");
 
     expect(res.headers["access-control-allow-origin"]).toBe(
-      "https://app.careguard.io",
+      "https://app.purpose-xyz-careguard.io",
     );
   });
 
   it("omits Access-Control-Allow-Origin on preflight for a disallowed origin", async () => {
-    const app = buildApp("production", "https://app.careguard.io");
+    const app = buildApp("production", "https://app.purpose-xyz-careguard.io");
     const res = await supertest(app)
       .options("/test")
       .set("Origin", "https://evil.example.com")
@@ -101,7 +101,7 @@ describe("createCorsMiddleware — production mode", () => {
   });
 
   it("allows requests with no Origin header (server-to-server)", async () => {
-    const app = buildApp("production", "https://app.careguard.io");
+    const app = buildApp("production", "https://app.purpose-xyz-careguard.io");
     const res = await supertest(app).get("/test");
     // No Origin header → no ACAO needed, request proceeds
     expect(res.status).toBe(200);

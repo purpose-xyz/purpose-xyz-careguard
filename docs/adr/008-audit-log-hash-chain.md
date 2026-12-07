@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-27  
-**Issues:** [#742](https://github.com/harystyleseze/careguard/issues/742)
+**Issues:** [#742](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/742)
 
 > For the precise, field-by-field record schema, hash-chain verification
 > steps, and rotation-file naming — the operator/integrator reference, as
@@ -13,7 +13,7 @@
 
 ## Context
 
-CareGuard requires a high-integrity, tamper-evident record of all AI agent decisions and caregiver actions (such as spending policy modifications, bill audits, and payment approvals). A simple plain text or standard JSON file is vulnerable to retrospective alteration, insertion, deletion, or reordering of entries by anyone with local file-system access (e.g., a compromised application process, a malicious developer, or a compromised host). 
+purpose-xyz-careguard requires a high-integrity, tamper-evident record of all AI agent decisions and caregiver actions (such as spending policy modifications, bill audits, and payment approvals). A simple plain text or standard JSON file is vulnerable to retrospective alteration, insertion, deletion, or reordering of entries by anyone with local file-system access (e.g., a compromised application process, a malicious developer, or a compromised host). 
 
 To detect unauthorized modifications, we need a mechanism that cryptographically chains log entries together. This ensures that any change to historical records invalidates subsequent hashes, making tampering immediately detectable.
 
@@ -21,7 +21,7 @@ To detect unauthorized modifications, we need a mechanism that cryptographically
 
 ## Decision
 
-We implement a **tamper-evident hash-chained audit log** in [shared/audit-log.ts](file:///Users/favoureze/careguard/shared/audit-log.ts). 
+We implement a **tamper-evident hash-chained audit log** in [shared/audit-log.ts](file:///Users/purpose-xyz/purpose-xyz-careguard/shared/audit-log.ts). 
 
 Key design elements of the system:
 1. **JSONL Format**: High-signal audit events are stored as line-delimited JSON (JSONL), allowing efficient append-only operations.
@@ -88,7 +88,7 @@ To manage local disk usage, the audit log system performs size-based rotation:
 
 ### Integrity Verification Approach
 
-The script [scripts/verify-audit-log.ts](file:///Users/favoureze/careguard/scripts/verify-audit-log.ts) validates the chain:
+The script [scripts/verify-audit-log.ts](file:///Users/purpose-xyz/purpose-xyz-careguard/scripts/verify-audit-log.ts) validates the chain:
 1. It reads the active `audit.log.jsonl` file.
 2. It loops through all records sequentially starting from index 0.
 3. For each line $i$:

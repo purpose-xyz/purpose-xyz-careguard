@@ -4,15 +4,15 @@ Local Grafana and Prometheus are provisioned via Docker Compose for debugging ag
 
 ## Provisioned Grafana Dashboards
 
-Dashboards are file-provisioned from `docker/grafana/dashboards/` via `docker/grafana/provisioning/dashboards/careguard.yml` (`updateIntervalSeconds: 10`, `allowUiUpdates: true`, folder `""`, orgId `1`). Prometheus datasource is provisioned from `docker/grafana/provisioning/datasources/prometheus.yml` (UID `prometheus`, URL `http://prometheus:9090`).
+Dashboards are file-provisioned from `docker/grafana/dashboards/` via `docker/grafana/provisioning/dashboards/purpose-xyz-careguard.yml` (`updateIntervalSeconds: 10`, `allowUiUpdates: true`, folder `""`, orgId `1`). Prometheus datasource is provisioned from `docker/grafana/provisioning/datasources/prometheus.yml` (UID `prometheus`, URL `http://prometheus:9090`).
 
 | Dashboard | File | UID | Title |
 |-----------|------|-----|-------|
-| CareGuard Overview | `docker/grafana/dashboards/careguard.json` | `careguard-overview` | CareGuard Overview |
-| CareGuard — Agent | `docker/grafana/dashboards/agent.json` | `careguard-agent` | CareGuard - Agent |
-| CareGuard — Payments | `docker/grafana/dashboards/payments.json` | `careguard-payments` | CareGuard - Payments |
+| purpose-xyz-careguard Overview | `docker/grafana/dashboards/purpose-xyz-careguard.json` | `careguard-overview` | purpose-xyz-careguard Overview |
+| purpose-xyz-careguard — Agent | `docker/grafana/dashboards/agent.json` | `careguard-agent` | purpose-xyz-careguard - Agent |
+| purpose-xyz-careguard — Payments | `docker/grafana/dashboards/payments.json` | `careguard-payments` | purpose-xyz-careguard - Payments |
 
-### CareGuard Overview (`careguard-overview`)
+### purpose-xyz-careguard Overview (`careguard-overview`)
 
 High-level health for the whole system (time range `now-1h` → `now`).
 
@@ -28,7 +28,7 @@ High-level health for the whole system (time range `now-1h` → `now`).
 | Stellar Transaction Success Rate | Stat | `rate(agent_stellar_tx_success_total[5m])` *canonical: `stellar_tx_submitted_total{result}`* | >95% expected. |
 | Policy Blocks Over Time | Timeseries | `increase(agent_transactions_total{status="rejected"}[1h])` | Near zero; sustained blocks → policy too restrictive. |
 
-### CareGuard — Agent (`careguard-agent`)
+### purpose-xyz-careguard — Agent (`careguard-agent`)
 
 Agent runtime and LLM drill-down.
 
@@ -46,7 +46,7 @@ Agent runtime and LLM drill-down.
 | Tool Calls by Tool | Timeseries | `rate(agent_tool_calls_total[5m])` by `tool` | Compare ratios to expected agent behaviour. |
 | Policy Blocks | Timeseries | `increase(policy_blocks_total[1h])` by `reason` | Rising blocks → policy too aggressive. |
 
-### CareGuard — Payments (`careguard-payments`)
+### purpose-xyz-careguard — Payments (`careguard-payments`)
 
 Stellar payments, x402 settlements, and spending.
 
@@ -94,7 +94,7 @@ Stellar payments, x402 settlements, and spending.
 | `agent_waiting_jobs` | Gauge | Alerting only (`AgentQueueSaturated`) |
 | Node default metrics (`process_*`, `nodejs_*`, `prometheus_*`) | Gauges/Counters | Not in committed dashboards — add ad-hoc panels for heap/event-loop/GC when debugging leaks or stalls |
 
-Recording rules pre-aggregating SLI burn-rate series (`careguard:<sli>:<kind>_rate<window>`) live in `docker/prometheus/recording-rules.yml`; see `docs/observability/slo.md`.
+Recording rules pre-aggregating SLI burn-rate series (`purpose-xyz-careguard:<sli>:<kind>_rate<window>`) live in `docker/prometheus/recording-rules.yml`; see `docs/observability/slo.md`.
 
 ## Running and Verifying Locally
 
@@ -139,10 +139,10 @@ Provisioning is file-based — any JSON under `docker/grafana/dashboards/` is lo
 4. **Panel authoring checklist:**
    - Set `datasource.uid` to `prometheus` (the UID in `docker/grafana/provisioning/datasources/prometheus.yml`). Panels with a different UID will show “Data source not found” after restart.
    - Prefer canonical metric names from `shared/metrics.ts` / `docs/observability/metrics-catalog.md`. If you introduce a new metric, register it in `shared/metrics.ts`, add it to `metrics-catalog.md`, and follow `docs/observability/metrics-naming.md` (prefix, `_total` suffix, label cardinality).
-   - Use recording-rule series (`careguard:…_rate…`) for SLI/error-budget panels so queries stay cheap — see `docker/prometheus/recording-rules.yml`.
+   - Use recording-rule series (`purpose-xyz-careguard:…_rate…`) for SLI/error-budget panels so queries stay cheap — see `docker/prometheus/recording-rules.yml`.
    - Run `promtool check rules docker/prometheus/recording-rules.yml` after adding recording rules.
    - Keep `uid` unique (e.g. `careguard-my-feature`) and `title` descriptive. Do not reuse an existing UID.
-   - Include `schemaVersion` and dashboard `tags: ["careguard"]` for consistency.
+   - Include `schemaVersion` and dashboard `tags: ["purpose-xyz-careguard"]` for consistency.
 
 5. **Before committing**, review the diff:
    ```bash

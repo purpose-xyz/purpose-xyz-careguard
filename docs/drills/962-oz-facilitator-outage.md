@@ -1,6 +1,6 @@
 # Game-Day Drill #962: OZ Facilitator Outage (Fail-Closed End-to-End)
 
-> **Issue:** [#962](https://github.com/harystyleseze/careguard/issues/962)  
+> **Issue:** [#962](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/962)  
 > **Runbook:** [docs/runbooks/oz-facilitator-outage.md](../runbooks/oz-facilitator-outage.md)  
 > **Target Environment:** Staging
 

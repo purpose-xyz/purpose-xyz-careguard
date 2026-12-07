@@ -1,18 +1,18 @@
 # How to Submit and Audit a Medical Bill
 
-This guide provides a step-by-step walkthrough for caregivers submitting medical bills for automated auditing in the CareGuard dashboard.
+This guide provides a step-by-step walkthrough for caregivers submitting medical bills for automated auditing in the purpose-xyz-careguard dashboard.
 
 ---
 
 ## Overview
 
-Medical bills frequently contain billing errors, duplicate charges, or excessive fees. CareGuard helps caregivers audit hospital and clinic bills automatically by comparing charged prices against **CMS Medicare Fair-Market Rates**.
+Medical bills frequently contain billing errors, duplicate charges, or excessive fees. purpose-xyz-careguard helps caregivers audit hospital and clinic bills automatically by comparing charged prices against **CMS Medicare Fair-Market Rates**.
 
 ---
 
 ## How to Submit a Bill (Bills Tab)
 
-Caregivers can submit medical bills directly through the CareGuard dashboard under the **Bills** tab.
+Caregivers can submit medical bills directly through the purpose-xyz-careguard dashboard under the **Bills** tab.
 
 ### Submission Methods
 
@@ -36,7 +36,7 @@ When submitting a medical bill for audit, each line item requires four key field
 
 ## What Happens After Submission?
 
-Once a bill is submitted, CareGuard automatically audits every line item in real time:
+Once a bill is submitted, purpose-xyz-careguard automatically audits every line item in real time:
 
 ```
 [ Billed Line Items ] ──> [ CMS Medicare Fair Rate Lookup ] ──> [ Overcharge & Upcoding Analysis ] ──> [ Audit Report & Dispute Options ]
@@ -66,14 +66,14 @@ After processing completes, the **Bills** tab displays a comprehensive summary:
 
 ## Taking Action on Billed Errors
 
-If CareGuard finds billing errors on your submission, you can immediately take action from the **Bills** tab:
+If purpose-xyz-careguard finds billing errors on your submission, you can immediately take action from the **Bills** tab:
 
 1. **Download PDF Audit Report**: Generate a downloadable PDF report detailing all audit findings to keep for your records or share with insurance.
 2. **Generate Dispute Letter**: Click **Dispute** to automatically create a formal, formatted dispute letter addressed to the healthcare facility's billing department, downloaded as a PDF.
-3. **Email Text Template**: Click **Email Text** to open the dispute letter as a formatted page in a new browser tab, ready to copy into an email you send yourself. CareGuard does not send the email — see [Sending a Generated Dispute Email](sending-a-dispute-email.md) for what is and is not automated and how to get the letter to the provider.
+3. **Email Text Template**: Click **Email Text** to open the dispute letter as a formatted page in a new browser tab, ready to copy into an email you send yourself. purpose-xyz-careguard does not send the email — see [Sending a Generated Dispute Email](sending-a-dispute-email.md) for what is and is not automated and how to get the letter to the provider.
 
 ---
 
 ## Need Help?
 
-If you have questions about specific CPT codes or need assistance submitting a complex bill, type a prompt in the CareGuard chat (e.g., *"Can you explain the charge for CPT 99215 on Rosa's bill?"*) and your AI caregiver assistant will help guide you!
+If you have questions about specific CPT codes or need assistance submitting a complex bill, type a prompt in the purpose-xyz-careguard chat (e.g., *"Can you explain the charge for CPT 99215 on Rosa's bill?"*) and your AI caregiver assistant will help guide you!

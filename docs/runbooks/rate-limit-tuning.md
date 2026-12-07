@@ -36,7 +36,7 @@ first failure mode while fixing the second.
   API reference. Horizon returns a `429` when this is exceeded, and the
   limit can be disabled entirely (`PER_HOUR_RATE_LIMIT=0`) by whoever
   operates that Horizon instance. A pharmacy-order threshold raised
-  without considering this can shift the bottleneck from CareGuard's own
+  without considering this can shift the bottleneck from purpose-xyz-careguard's own
   429 to a Horizon 429 further downstream instead of actually fixing
   anything.
 - No audit-log or payment data is lost either way — rate limiting rejects
@@ -105,7 +105,7 @@ assuming a `RATE_LIMIT_*` env var is the fix — it may not be tunable today
 without a code change to `shared/rate-limit.ts`.
 
 Rate limiters use `express-rate-limit`'s default in-memory store — counts
-are per-process. On a single instance (CareGuard's current Render `plan:
+are per-process. On a single instance (purpose-xyz-careguard's current Render `plan:
 free` setup, per `render.yaml`) that's the whole picture; if this ever runs
 as multiple instances behind a load balancer, the effective limit becomes
 `max × instance count`, since counts are not shared (e.g. via Redis)
@@ -143,9 +143,9 @@ this one IP or many?" from Prometheus alone — `shared/request-logger.ts`
 also does not log client IP on the `http` line it writes per request. If
 you need to attribute abuse to a specific source, that has to come from
 infrastructure-level logs (reverse proxy / CDN / hosting platform access
-logs), not from anything CareGuard exports today.
+logs), not from anything purpose-xyz-careguard exports today.
 
-What you *can* determine from CareGuard's own signals:
+What you *can* determine from purpose-xyz-careguard's own signals:
 
 - **Consistent with legitimate throttling**: `ratelimit_hits_total`
   increases in a pattern that lines up with a known client's fixed poll
@@ -227,10 +227,10 @@ the code comments in `shared/rate-limit.ts` treat both as deliberately
 tight for that reason. For `pharmacy_order` specifically, also keep in mind
 that every order fans out into multiple Horizon calls (build, submit,
 poll); Horizon's own default per-IP limit (3,600 req/hour — see Impact,
-above) is a real, separate ceiling upstream of CareGuard's own limit, so
+above) is a real, separate ceiling upstream of purpose-xyz-careguard's own limit, so
 raising `RATE_LIMIT_PHARMACY_ORDER` far past what's needed doesn't just
-relax CareGuard's protection, it can start manufacturing Horizon 429s on
-CareGuard's own outbound calls (see
+relax purpose-xyz-careguard's protection, it can start manufacturing Horizon 429s on
+purpose-xyz-careguard's own outbound calls (see
 [`horizon-down.md`](horizon-down.md) for how those surface).
 
 ### Step 3 — Apply the change

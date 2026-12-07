@@ -1,6 +1,6 @@
 # The Approvals Tab — A Guide for Caregivers
 
-This guide explains the **Approvals** tab of the CareGuard dashboard: why a payment ends up waiting there, what the countdown next to it means, and what happens when you approve it, cancel it, or do nothing at all.
+This guide explains the **Approvals** tab of the purpose-xyz-careguard dashboard: why a payment ends up waiting there, what the countdown next to it means, and what happens when you approve it, cancel it, or do nothing at all.
 
 It is written for caregivers. You do not need any technical background to follow it.
 
@@ -14,7 +14,7 @@ Related guides:
 
 ## What this tab is for
 
-CareGuard's agent pays for medications and medical bills on your behalf, inside the limits you set in the **Policy** tab. Small, routine payments go through on their own so you are not interrupted all day.
+purpose-xyz-careguard's agent pays for medications and medical bills on your behalf, inside the limits you set in the **Policy** tab. Small, routine payments go through on their own so you are not interrupted all day.
 
 Larger payments are different. When a single payment reaches the amount you said you wanted to see first, the agent does **not** pay. It writes the payment down as *pending* and puts it in the Approvals tab for you to decide on.
 
@@ -176,7 +176,7 @@ Your hold time is probably 0 seconds, which means the countdown has already expi
 That is the auto-approve rule working as configured. If you would rather payments wait for you, raise the hold time — up to 24 hours — and consider pausing the agent while you are away.
 
 **Can I get a message when something needs approving?**
-CareGuard can send alerts by email, text message or Slack, but that has to be switched on when CareGuard is installed. Ask whoever set up your installation, and record how you want to be reached in the **Notifications** field of the **Settings** tab.
+purpose-xyz-careguard can send alerts by email, text message or Slack, but that has to be switched on when purpose-xyz-careguard is installed. Ask whoever set up your installation, and record how you want to be reached in the **Notifications** field of the **Settings** tab.
 
 **I cancelled the wrong one. Now what?**
 Ask the agent to run the task again. A new pending payment is raised and you can approve that one.

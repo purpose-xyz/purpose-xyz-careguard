@@ -85,10 +85,10 @@ Rehearse the full auto-pause-to-resume cycle in staging and measure total operat
 
 ## Related
 
-- Issue [#107](https://github.com/harystyleseze/careguard/issues/107) — original spec
-- Issue [#969](https://github.com/harystyleseze/careguard/issues/969) — game-day drill
-- Issue [#71](https://github.com/harystyleseze/careguard/issues/71) — full notification service (Slack/email)
-- Issue [#72](https://github.com/harystyleseze/careguard/issues/72) — durable audit log
+- Issue [#107](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/107) — original spec
+- Issue [#969](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/969) — game-day drill
+- Issue [#71](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/71) — full notification service (Slack/email)
+- Issue [#72](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/72) — durable audit log
 - `shared/wallet-balance.ts` — implementation
 - `scripts/check-wallet-balance.ts` — CLI runner
 - `scripts/drill-wallet-low.ts` — game-day drill runner

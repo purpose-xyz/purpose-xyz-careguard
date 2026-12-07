@@ -2,7 +2,7 @@
 
 ## Overview
 
-Runtime state written by the CareGuard agent is stored under `data/`. This directory is excluded from version control via `.gitignore`. Never commit files under `data/` to git.
+Runtime state written by the purpose-xyz-careguard agent is stored under `data/`. This directory is excluded from version control via `.gitignore`. Never commit files under `data/` to git.
 
 ## Directory Layout
 
@@ -71,5 +71,5 @@ After scrubbing, force-push to all branches and notify collaborators to rebase.
 
 ## Disaster Recovery & Backups
 
-For backup cadences, recovery targets (RTO/RPO), restore procedures, and audit log integrity verification, refer to the [Backup and Disaster Recovery Runbook](file:///Users/favoureze/careguard/docs/runbooks/backup-restore.md). For detailed JSONL record schemas, hash-chain fields, log rotation behavior, and verification algorithms, see [`docs/data/audit-log-schema.md`](./audit-log-schema.md).
+For backup cadences, recovery targets (RTO/RPO), restore procedures, and audit log integrity verification, refer to the [Backup and Disaster Recovery Runbook](file:///Users/purpose-xyz/purpose-xyz-careguard/docs/runbooks/backup-restore.md). For detailed JSONL record schemas, hash-chain fields, log rotation behavior, and verification algorithms, see [`docs/data/audit-log-schema.md`](./audit-log-schema.md).
 

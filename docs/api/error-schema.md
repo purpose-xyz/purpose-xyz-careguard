@@ -1,6 +1,6 @@
-# CareGuard API Error Response Schema
+# purpose-xyz-careguard API Error Response Schema
 
-This document defines the stable schema contract for all JSON error responses returned by CareGuard services (agent, pharmacy, bill audit, drug interactions, payments).
+This document defines the stable schema contract for all JSON error responses returned by purpose-xyz-careguard services (agent, pharmacy, bill audit, drug interactions, payments).
 
 ## The Error Envelope
 
@@ -27,7 +27,7 @@ The `details` object contains a `fields` mapping where:
 ## HTTP Status Contract
 
 ### Envelope Contract (Standard API Errors)
-The following HTTP status codes are guaranteed to carry the standardized `{ error, code, details }` JSON envelope when returned by CareGuard microservices:
+The following HTTP status codes are guaranteed to carry the standardized `{ error, code, details }` JSON envelope when returned by purpose-xyz-careguard microservices:
 - **`400 Bad Request`**: Validation errors, malformed payloads, or invalid parameters.
 - **`402 Payment Required`**: The request requires a Stellar x402 or MPP payment challenge.
 - **`403 Forbidden`**: CSRF token mismatches, key restrictions, or unauthorized admin requests.

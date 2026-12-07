@@ -1,6 +1,6 @@
 # Metrics Catalog
 
-Every metric exported by CareGuard, what it means, and where it's used. All metrics
+Every metric exported by purpose-xyz-careguard, what it means, and where it's used. All metrics
 are registered on the shared `prom-client` `Registry` in [`shared/metrics.ts`](../../shared/metrics.ts)
 (queue gauges live in [`shared/agent-queue.ts`](../../shared/agent-queue.ts)) and served at `/metrics`.
 See the [Grafana dashboard guide](./dashboard-guide.md) for how these are visualized.

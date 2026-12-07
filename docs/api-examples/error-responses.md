@@ -1,6 +1,6 @@
 # Error Responses — API Reference
 
-CareGuard's API returns errors as JSON using a consistent shape across almost all endpoints. This doc consolidates the actual error JSON you'll see for the most common failure categories — validation, authentication/authorization, and payment-required — lists every HTTP status code used across the API, and gives guidance on which errors are safe to retry.
+purpose-xyz-careguard's API returns errors as JSON using a consistent shape across almost all endpoints. This doc consolidates the actual error JSON you'll see for the most common failure categories — validation, authentication/authorization, and payment-required — lists every HTTP status code used across the API, and gives guidance on which errors are safe to retry.
 
 > For the full list of stable `code` strings and their meanings, see [docs/error-codes.md](../error-codes.md). This doc focuses on the JSON shapes and retry behavior; that one is the canonical registry of codes.
 
@@ -70,7 +70,7 @@ Note that a malformed or revoked token (`AUTH_TOKEN_INVALID`) returns **403**, n
 
 ## Payment-required errors (402)
 
-CareGuard uses 402 in two distinct ways depending on the endpoint, and they have **different shapes**. Always branch on HTTP status first, then inspect the body according to which kind of route you called.
+purpose-xyz-careguard uses 402 in two distinct ways depending on the endpoint, and they have **different shapes**. Always branch on HTTP status first, then inspect the body according to which kind of route you called.
 
 **x402 paid routes** (e.g. `GET /pharmacy/compare`) return an x402 payment challenge, *not* the shared `Error` schema:
 

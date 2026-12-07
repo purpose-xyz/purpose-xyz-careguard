@@ -1,6 +1,6 @@
 # Game-Day Drill #965: Render `sync:false` Secret Rotation
 
-> **Issue:** [#965](https://github.com/harystyleseze/careguard/issues/965)  
+> **Issue:** [#965](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/965)  
 > **Runbook:** [docs/runbooks/rotate-render-secrets.md](../runbooks/rotate-render-secrets.md)  
 > **Target Environment:** Staging Render Web Service (`careguard-api`)
 

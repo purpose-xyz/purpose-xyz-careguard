@@ -1,5 +1,5 @@
 /**
- * Dev server startup script — starts all CareGuard services.
+ * Dev server startup script — starts all purpose-xyz-careguard services.
  * Replaces concurrently to avoid Node 24 + tsx loader process tracking issues.
  */
 
@@ -99,7 +99,7 @@ export function startDevServer(argv: string[] = process.argv): ChildProcess[] {
     process.exit(0);
   });
 
-  logger.info({ count: servicesToRun.length }, "starting CareGuard services");
+  logger.info({ count: servicesToRun.length }, "starting purpose-xyz-careguard services");
   return children;
 }
 

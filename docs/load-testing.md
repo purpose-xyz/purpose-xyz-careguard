@@ -15,7 +15,7 @@ Verify that 20 parallel `/agent/run` requests do not corrupt the shared in-memor
 ## Prerequisites
 
 1. [k6](https://k6.io/docs/getting-started/installation/) installed on your machine.
-2. A running CareGuard server with a **mocked LLM** so requests complete quickly without real API calls.
+2. A running purpose-xyz-careguard server with a **mocked LLM** so requests complete quickly without real API calls.
 
 ### Starting a mock-LLM server
 
@@ -31,7 +31,7 @@ Or set `LLM_BASE_URL` to any OpenAI-compatible endpoint that responds quickly.
 ## Running the load test
 
 ```bash
-# From the careguard/ root
+# From the purpose-xyz-careguard/ root
 pnpm load
 ```
 
@@ -61,7 +61,7 @@ A mismatch indicates a lost write or double-count from a race condition.
 ## Interpreting results
 
 ```
-=== CareGuard Load Test Summary ===
+=== purpose-xyz-careguard Load Test Summary ===
 Expected service fees (20 runs × $0.002): $0.04
 Actual service fees in tracker: $0.04
 ✅ Spending totals match — no lost writes or double-counts

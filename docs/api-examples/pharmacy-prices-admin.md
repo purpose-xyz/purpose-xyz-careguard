@@ -1,12 +1,12 @@
 # Admin Pharmacy Price Upsert API Guide (`POST /pharmacy/prices`)
 
-This guide explains how admin callers can insert or update medication pricing for pharmacies via CareGuard's `/pharmacy/prices` endpoint, required authentication credentials, and how updates affect user price comparisons.
+This guide explains how admin callers can insert or update medication pricing for pharmacies via purpose-xyz-careguard's `/pharmacy/prices` endpoint, required authentication credentials, and how updates affect user price comparisons.
 
 ---
 
 ## Overview
 
-The `POST /pharmacy/prices` endpoint allows authorized administrators and automated pharmacy data sync jobs to upsert drug prices in CareGuard's pharmacy pricing store. 
+The `POST /pharmacy/prices` endpoint allows authorized administrators and automated pharmacy data sync jobs to upsert drug prices in purpose-xyz-careguard's pharmacy pricing store. 
 
 If a price record already exists for the specified `drug` and `pharmacyId` pair, the existing price is updated to the new value. If no record exists, a new price record is created.
 
@@ -47,7 +47,7 @@ Authorization: Bearer <PHARMACY_ADMIN_TOKEN>
 #### Sample Request
 
 ```bash
-curl -X POST https://api.careguard.xyz/pharmacy/prices \
+curl -X POST https://api.purpose-xyz-careguard.xyz/pharmacy/prices \
   -H "Authorization: Bearer my-admin-secret-token" \
   -H "Content-Type: application/json" \
   -d '{
@@ -126,7 +126,7 @@ Returned when attempting to upsert pricing for a pharmacy or drug that does not 
 
 ## Effect on Future `/pharmacy/compare` Results
 
-CareGuard's `GET /pharmacy/compare` endpoint queries the underlying SQLite pricing store in real time. 
+purpose-xyz-careguard's `GET /pharmacy/compare` endpoint queries the underlying SQLite pricing store in real time. 
 
 When a price is upserted via `POST /pharmacy/prices`:
 1. **Immediate Propagation**: The price change is written atomically to the database.

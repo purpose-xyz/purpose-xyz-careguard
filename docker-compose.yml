@@ -1,4 +1,4 @@
-# CareGuard local-dev stack (issue #111).
+# purpose-xyz-careguard local-dev stack (issue #111).
 #
 # Single-command boot for the full stack: server + dashboard + redis + the
 # Prometheus/Grafana monitoring pair. Services share a bridge network and
@@ -16,7 +16,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: careguard/server:dev
+    image: purpose-xyz-careguard/server:dev
     env_file: .env
     environment:
       PORT: "3004"
@@ -38,7 +38,7 @@ services:
       retries: 6
       start_period: 20s
     restart: unless-stopped
-    networks: [careguard]
+    networks: [purpose-xyz-careguard]
     depends_on:
       redis:
         condition: service_started
@@ -48,7 +48,7 @@ services:
     build:
       context: .
       dockerfile: dashboard/Dockerfile
-    image: careguard/dashboard:dev
+    image: purpose-xyz-careguard/dashboard:dev
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://localhost:3004}"
@@ -62,7 +62,7 @@ services:
       retries: 6
       start_period: 20s
     restart: unless-stopped
-    networks: [careguard]
+    networks: [purpose-xyz-careguard]
     depends_on:
       server:
         condition: service_healthy
@@ -80,7 +80,7 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
-    networks: [careguard]
+    networks: [purpose-xyz-careguard]
 
   prometheus:
     profiles: [monitoring]
@@ -100,7 +100,7 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-    networks: [careguard]
+    networks: [purpose-xyz-careguard]
     depends_on:
       server:
         condition: service_started
@@ -124,13 +124,13 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-    networks: [careguard]
+    networks: [purpose-xyz-careguard]
     depends_on:
       prometheus:
         condition: service_healthy
 
 networks:
-  careguard:
+  purpose-xyz-careguard:
     driver: bridge
 
 volumes:

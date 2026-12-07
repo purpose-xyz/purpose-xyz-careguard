@@ -1,6 +1,6 @@
 # SLA and Uptime Targets
 
-This document states CareGuard's availability targets, defines what "downtime" means per service tier, documents the third-party dependency caveats that bound achievable uptime, and states the maintenance-window policy.
+This document states purpose-xyz-careguard's availability targets, defines what "downtime" means per service tier, documents the third-party dependency caveats that bound achievable uptime, and states the maintenance-window policy.
 
 ---
 
@@ -12,7 +12,7 @@ This document states CareGuard's availability targets, defines what "downtime" m
 | **Dashboard (read-only caregiver view)** | 99.9% | 30-day rolling | ≤ 43m |
 | **Price/audit/drug-interaction APIs** | 99.0% | 30-day rolling | ≤ 7h 18m |
 
-> These targets apply to the CareGuard application layer only. They do not include time where the service is unavailable solely due to third-party dependency outages listed in the [Dependency Caveats](#dependency-caveats) section below — those outages reduce the achievable ceiling and are called out separately.
+> These targets apply to the purpose-xyz-careguard application layer only. They do not include time where the service is unavailable solely due to third-party dependency outages listed in the [Dependency Caveats](#dependency-caveats) section below — those outages reduce the achievable ceiling and are called out separately.
 
 ---
 
@@ -56,7 +56,7 @@ This document states CareGuard's availability targets, defines what "downtime" m
 
 ## Dependency Caveats
 
-CareGuard's achievable uptime is bounded by the availability of the following third-party services. Outages in these services are tracked but do not count against CareGuard's own SLA targets.
+purpose-xyz-careguard's achievable uptime is bounded by the availability of the following third-party services. Outages in these services are tracked but do not count against purpose-xyz-careguard's own SLA targets.
 
 | Dependency | Role | Known availability | Impact if down |
 |------------|------|--------------------|----------------|
@@ -68,7 +68,7 @@ CareGuard's achievable uptime is bounded by the availability of the following th
 
 ### Composite Ceiling
 
-If each dependency above has independent availability, the theoretical maximum CareGuard availability for full agent operation (payment + AI) is approximately:
+If each dependency above has independent availability, the theoretical maximum purpose-xyz-careguard availability for full agent operation (payment + AI) is approximately:
 
 ```
 0.995 (Horizon) × 0.995 (OZ Facilitator, estimated) × 0.99 (LLM, estimated) × 0.9995 (Render)
@@ -104,7 +104,7 @@ This composite figure means the 99.5% agent SLA target is achievable only with r
 
 Planned-maintenance announcements are posted to:
 
-1. GitHub Discussions in the `careguard` repository (tag: `maintenance`)
+1. GitHub Discussions in the `purpose-xyz-careguard` repository (tag: `maintenance`)
 2. Any configured webhook endpoint (`NOTIFICATION_WEBHOOK_URL` in `.env`) — see [`shared/notifications.ts`](../shared/notifications.ts)
 
 ---

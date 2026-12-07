@@ -1,6 +1,6 @@
 {
-  "name": "CareGuard — AI Healthcare Agent",
-  "short_name": "CareGuard",
+  "name": "purpose-xyz-careguard — AI Healthcare Agent",
+  "short_name": "purpose-xyz-careguard",
   "description": "AI agent that autonomously manages elderly healthcare spending on Stellar",
   "start_url": "/",
   "display": "standalone",

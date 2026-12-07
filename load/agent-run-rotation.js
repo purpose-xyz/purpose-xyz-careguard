@@ -236,7 +236,7 @@ export function handleSummary(data) {
 
   return {
     stdout: `
-=== CareGuard Agent-Run Key-Rotation Load Test (Issue #984) ===
+=== purpose-xyz-careguard Agent-Run Key-Rotation Load Test (Issue #984) ===
 ${spendingNote}
 
 Rotation requests:         ${data.metrics.rotation_requests?.values?.count ?? 0}

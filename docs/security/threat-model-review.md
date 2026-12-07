@@ -2,7 +2,7 @@
 
 ## Ownership
 
-The CareGuard security model is owned by the core engineering team and the security documentation maintainer.
+The purpose-xyz-careguard security model is owned by the core engineering team and the security documentation maintainer.
 
 - Primary owner: core maintainers responsible for production releases.
 - Review author: the engineer or security maintainer who updates `docs/SECURITY.md`.

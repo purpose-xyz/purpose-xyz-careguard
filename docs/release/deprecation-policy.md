@@ -1,10 +1,10 @@
 # Deprecation Policy for APIs and Configuration
 
-This policy defines how features, API endpoints, and environment variables are deprecated, signaled to users, and eventually removed from CareGuard.
+This policy defines how features, API endpoints, and environment variables are deprecated, signaled to users, and eventually removed from purpose-xyz-careguard.
 
 ## Why Deprecation?
 
-CareGuard evolves. Sometimes we rename endpoints, consolidate features, or drop support for old LLM models. Instead of removing things suddenly, we provide a migration path:
+purpose-xyz-careguard evolves. Sometimes we rename endpoints, consolidate features, or drop support for old LLM models. Instead of removing things suddenly, we provide a migration path:
 
 1. **Deprecate** (v1.1.0) — Old thing still works, warnings appear
 2. **Support window** (at least 6 months) — Users migrate
@@ -120,7 +120,7 @@ Include deprecation notice in the response body:
     "message": "POST /medications is deprecated as of v1.1.0 and will be removed in v2.0.0",
     "use_instead": "POST /medications/request",
     "sunset_date": "2026-07-26T00:00:00Z",
-    "docs": "https://careguard.dev/docs/release/deprecation-policy.md"
+    "docs": "https://purpose-xyz-careguard.dev/docs/release/deprecation-policy.md"
   }
 }
 ```
@@ -135,7 +135,7 @@ Every call to deprecated feature logs to stderr:
     Deprecated in: v1.1.0
     Will be removed in: v2.0.0 (estimated 2026-07-26)
     Migration: Use POST /medications/request instead
-    Docs: https://careguard.dev/docs/api#deprecated
+    Docs: https://purpose-xyz-careguard.dev/docs/api#deprecated
 ```
 
 ### 4. Environment Variables
@@ -204,7 +204,7 @@ Use this table in your deprecation announcement. Update it as things are removed
 
 ### Scenario
 
-CareGuard initially had separate env vars for pharmacy price and payment endpoints:
+purpose-xyz-careguard initially had separate env vars for pharmacy price and payment endpoints:
 
 ```bash
 PHARMACY_PRICE_API=http://pharmacy.local:3001
@@ -244,7 +244,7 @@ if (PHARMACY_PRICE_API || PHARMACY_PAYMENT_API) {
       New: PHARMACY_ENDPOINT=http://pharmacy.local:3001
       
     Action: Update your .env file and redeploy before upgrading to v2.0.0.
-    Docs: https://careguard.dev/docs/release/deprecation-policy.md#env-var-migration`
+    Docs: https://purpose-xyz-careguard.dev/docs/release/deprecation-policy.md#env-var-migration`
   );
   
   // If new var not set, use old ones as fallback (for backward compat)

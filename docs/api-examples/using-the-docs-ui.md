@@ -1,6 +1,6 @@
 # Using the built-in /docs API explorer
 
-CareGuard includes a built-in API explorer that serves the OpenAPI specification in a browser-friendly UI at `/docs`.
+purpose-xyz-careguard includes a built-in API explorer that serves the OpenAPI specification in a browser-friendly UI at `/docs`.
 
 ## Open the docs UI
 
@@ -21,7 +21,7 @@ The `/docs` UI lets you:
 - try simple API calls from the browser
 - inspect examples and parameter names before writing code
 
-This is especially useful for developers and integrators who want to understand the CareGuard agent and payment APIs without reading raw YAML.
+This is especially useful for developers and integrators who want to understand the purpose-xyz-careguard agent and payment APIs without reading raw YAML.
 
 ## Trying an x402-protected request
 

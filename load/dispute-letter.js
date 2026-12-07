@@ -367,7 +367,7 @@ export function handleSummary(data: Record<string, any>) {
   return {
     stdout: `
 ╔══════════════════════════════════════════════════════════════╗
-║      CareGuard — Dispute Letter Load Test Summary (#805)     ║
+║      purpose-xyz-careguard — Dispute Letter Load Test Summary (#805)     ║
 ╚══════════════════════════════════════════════════════════════╝
 
   BASE_URL          : ${BASE_URL}

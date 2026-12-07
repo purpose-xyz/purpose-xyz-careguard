@@ -1,6 +1,6 @@
 # Order Confirmation — A Guide for Caregivers
 
-When the CareGuard agent places a medication order, this guide explains what
+When the purpose-xyz-careguard agent places a medication order, this guide explains what
 confirmation you'll see in the dashboard, where to find it later, and what to
 do if something about the order needs to change.
 
@@ -25,12 +25,12 @@ The confirmed order appears as a new row in the **Activity tab**, with:
 | **Stellar transaction** | A link to the on-chain payment, so you can independently confirm it — see [Verifying a Payment](verifying-a-payment.md). |
 | **Time** | When the order was confirmed. |
 
-CareGuard does not currently show a separate order number, pharmacy contact
+purpose-xyz-careguard does not currently show a separate order number, pharmacy contact
 details, or a pickup/delivery estimate in the dashboard — the confirmation is
 the transaction record itself (drug, pharmacy, amount, and the on-chain
 receipt). If your pharmacy sends its own confirmation (text, email, or
 in-store receipt) with a pickup time or order number, treat that as the
-authoritative source for pickup logistics; CareGuard's role is to confirm the
+authoritative source for pickup logistics; purpose-xyz-careguard's role is to confirm the
 order was placed and paid for, not to relay the pharmacy's fulfillment
 details.
 
@@ -57,10 +57,10 @@ shown in that view.
 
 ## If an order needs to be cancelled or corrected
 
-CareGuard does not have an in-dashboard cancel or edit action for a
+purpose-xyz-careguard does not have an in-dashboard cancel or edit action for a
 medication order once it's confirmed — the payment has already settled
 on-chain by the time you see the confirmation, so there's nothing left in
-CareGuard's own state to change.
+purpose-xyz-careguard's own state to change.
 
 If an order was placed in error, was for the wrong medication, or needs to
 be cancelled:

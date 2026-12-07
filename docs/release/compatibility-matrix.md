@@ -1,6 +1,6 @@
 # Compatibility Matrix
 
-This table maps each CareGuard application version to the required runtime, key SDK versions, and API contract version. Update it every time a new release is cut (see [versioning.md](./versioning.md#cutting-a-release)).
+This table maps each purpose-xyz-careguard application version to the required runtime, key SDK versions, and API contract version. Update it every time a new release is cut (see [versioning.md](./versioning.md#cutting-a-release)).
 
 ## Matrix
 

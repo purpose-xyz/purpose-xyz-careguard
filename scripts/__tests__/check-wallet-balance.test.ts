@@ -7,7 +7,7 @@ import {
 } from "../check-wallet-balance.ts";
 
 describe("check-wallet-balance script (Issue #3)", () => {
-  it("defines all 6 CareGuard wallets in WALLET_CONFIGS", () => {
+  it("defines all 6 purpose-xyz-careguard wallets in WALLET_CONFIGS", () => {
     expect(WALLET_CONFIGS).toHaveLength(6);
     const names = WALLET_CONFIGS.map((w) => w.name);
     expect(names).toEqual([
@@ -46,7 +46,7 @@ describe("check-wallet-balance script (Issue #3)", () => {
 
     const output = formatWalletTable(rows, { usdc: 1.0, xlm: 1.0 });
 
-    expect(output).toContain("CareGuard Wallet Balances:");
+    expect(output).toContain("purpose-xyz-careguard Wallet Balances:");
     expect(output).toContain("AGENT");
     expect(output).toContain("CAREGIVER");
     expect(output).toContain("0.50 (LOW)");

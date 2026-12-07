@@ -2,7 +2,7 @@
 
 ## Overview
 
-CareGuard submits Stellar transactions (USDC payments, x402 payments, MPP charges) to the Stellar testnet. This doc describes the lifecycle of a transaction and how timeouts/retries are handled.
+purpose-xyz-careguard submits Stellar transactions (USDC payments, x402 payments, MPP charges) to the Stellar testnet. This doc describes the lifecycle of a transaction and how timeouts/retries are handled.
 
 ## Timebounds
 

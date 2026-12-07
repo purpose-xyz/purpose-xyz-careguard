@@ -1,6 +1,6 @@
 # Agent Cost Estimation Guide
 
-This guide breaks down the cost structure for running CareGuard's autonomous agent and provides worksheets to estimate spending for your workload.
+This guide breaks down the cost structure for running purpose-xyz-careguard's autonomous agent and provides worksheets to estimate spending for your workload.
 
 ## Per-Operation Cost Table
 
@@ -103,7 +103,7 @@ Total LLM cost is typically lower than x402 query costs, but scales with model c
 
 ### How to Track LLM Costs
 
-In CareGuard, LLM calls are logged with token counts in `SPENDING_LOG`:
+In purpose-xyz-careguard, LLM calls are logged with token counts in `SPENDING_LOG`:
 
 ```
 {
@@ -186,7 +186,7 @@ TOTAL AGENT API COST = $____ per month
 
 ## Monitoring Costs In Production
 
-CareGuard logs all spending to `data/spending-log.json`:
+purpose-xyz-careguard logs all spending to `data/spending-log.json`:
 
 ```bash
 # View today's costs
@@ -214,7 +214,7 @@ jq 'map(.x402_cost + .llm_cost) | add' data/spending-log.json
 1. **Cache results.** If Rosa's medications don't change, reuse price queries from last month instead of re-querying.
 2. **Batch operations.** Query 10 medications at once instead of 1 per day.
 3. **Pick the right LLM.** Use Groq (free on beta) for routine tasks, GPT-4 only for edge cases.
-4. **Set spending limits.** CareGuard's policy engine enforces daily/monthly caps in `SPENDING_POLICY`.
+4. **Set spending limits.** purpose-xyz-careguard's policy engine enforces daily/monthly caps in `SPENDING_POLICY`.
 5. **Monitor drift.** Compare `data/spending-log.json` monthly to your estimate.
 
 ---

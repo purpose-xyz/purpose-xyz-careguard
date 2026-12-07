@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-CareGuard handles real financial transactions on the Stellar network.
+purpose-xyz-careguard handles real financial transactions on the Stellar network.
 If you discover a security vulnerability, please report it privately before
 disclosing it publicly.
 
@@ -11,7 +11,7 @@ disclosing it publicly.
 ### How to Report
 
 1. Go to **Security → Advisories → New advisory** in this repository, or
-   open a [private advisory directly](https://github.com/harystyleseze/careguard/security/advisories/new).
+   open a [private advisory directly](https://github.com/purpose-xyz/purpose-xyz-careguard/security/advisories/new).
 2. Include:
    - A brief description of the vulnerability
    - Steps to reproduce or a proof of concept
@@ -41,7 +41,7 @@ You can also email the maintainers directly (referenced in
 
 ## Scope
 
-This security policy covers the CareGuard server, dashboard, smart contracts,
+This security policy covers the purpose-xyz-careguard server, dashboard, smart contracts,
 and deployment infrastructure. For services hosted by third parties (Stellar
 network, Groq LLM, OpenZeppelin facilitator), refer to their respective
 security policies.

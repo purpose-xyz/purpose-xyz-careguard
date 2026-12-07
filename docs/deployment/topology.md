@@ -2,7 +2,7 @@
 
 ## Docker Compose (Local Dev)
 
-The local development stack runs five services on a shared bridge network (`careguard`).
+The local development stack runs five services on a shared bridge network (`purpose-xyz-careguard`).
 Persistent data is kept in named Docker volumes.
 
 ```mermaid
@@ -13,7 +13,7 @@ graph TB
     LLM["LLM Provider<br/>(api.groq.com)"]
   end
 
-  subgraph compose["Docker Compose — careguard network"]
+  subgraph compose["Docker Compose — purpose-xyz-careguard network"]
     subgraph services["Services"]
       S["server<br/>port 3004<br/>volume: ./data"]
       D["dashboard<br/>port 3000<br/>Next.js"]
@@ -104,8 +104,8 @@ graph TB
 
 | Resource | Docker Compose | Render |
 |----------|----------------|--------|
-| Server | Container on `careguard` network | Single `web` service |
-| Dashboard | Container on `careguard` network | Hosted separately |
+| Server | Container on `purpose-xyz-careguard` network | Single `web` service |
+| Dashboard | Container on `purpose-xyz-careguard` network | Hosted separately |
 | Redis | `redis:7-alpine` container | Managed Render Redis |
 | Prometheus | `prom/prometheus` container | External monitoring |
 | Grafana | `grafana/grafana` container | External monitoring |

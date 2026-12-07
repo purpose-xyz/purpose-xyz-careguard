@@ -179,7 +179,7 @@ export function handleSummary(data) {
 
   return {
     stdout: `
-=== CareGuard Pharmacy Order Load Test Summary (Issue #803) ===
+=== purpose-xyz-careguard Pharmacy Order Load Test Summary (Issue #803) ===
 Iterations:              ${totalIter}
 Success rate:            ${rate}%
 5xx errors:              ${fivexx}

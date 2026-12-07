@@ -147,7 +147,7 @@ function main() {
   } else if (filteredArgs.length > 0) {
     prompt = filteredArgs.join(" ");
   } else {
-    console.log("CareGuard Agent CLI\n");
+    console.log("purpose-xyz-careguard Agent CLI\n");
     console.log("Usage:");
     console.log("  npx tsx scripts/agent-cli.ts \"your prompt here\"");
     console.log("  npx tsx scripts/agent-cli.ts --scenario <name>");

@@ -1,6 +1,6 @@
 # Spending Policy Settings — A Guide for Caregivers
 
-This guide explains every setting you see in the **Policy tab** of the CareGuard dashboard. You do not need any technical background to use it.
+This guide explains every setting you see in the **Policy tab** of the purpose-xyz-careguard dashboard. You do not need any technical background to use it.
 
 For the technical reference, see [docs/SPENDING-POLICY.md](../SPENDING-POLICY.md).
 
@@ -8,7 +8,7 @@ For the technical reference, see [docs/SPENDING-POLICY.md](../SPENDING-POLICY.md
 
 ## What the Policy tab does
 
-The Policy tab lets you set spending limits for the CareGuard agent. These limits control how much the agent can spend on medications and bills on behalf of your care recipient.
+The Policy tab lets you set spending limits for the purpose-xyz-careguard agent. These limits control how much the agent can spend on medications and bills on behalf of your care recipient.
 
 Every limit is enforced in real time. The agent checks the current policy before every payment and stops if a limit would be exceeded.
 
@@ -176,4 +176,4 @@ Set all limits to their minimum values and the agent will not be able to make an
 
 - [Category budget examples](category-budgets-examples.md) — detailed examples of how category budgets interact with the monthly cap
 - [docs/SPENDING-POLICY.md](../SPENDING-POLICY.md) — technical reference for the spending policy engine
-- [Testnet explained](testnet-explained.md) — why CareGuard runs on Stellar testnet
+- [Testnet explained](testnet-explained.md) — why purpose-xyz-careguard runs on Stellar testnet

@@ -4,7 +4,7 @@
 > [`shared/metrics.ts`](../../shared/metrics.ts) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 This guide defines the naming and labelling conventions every contributor must
-follow when adding or modifying a metric in CareGuard.  It also audits the
+follow when adding or modifying a metric in purpose-xyz-careguard.  It also audits the
 existing metrics in `shared/metrics.ts` against these conventions, lists the
 known deviations, and provides a checklist for adding a new metric.
 

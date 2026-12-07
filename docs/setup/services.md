@@ -1,6 +1,6 @@
 # Local service setup
 
-CareGuard runs a main server plus several local services. By default, everything binds to `localhost` on fixed ports.
+purpose-xyz-careguard runs a main server plus several local services. By default, everything binds to `localhost` on fixed ports.
 
 ## Prereqs
 

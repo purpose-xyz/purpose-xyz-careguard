@@ -2,7 +2,7 @@
 
 ## Overview
 
-CareGuard's CSP is defined in `shared/security-middleware.ts` and mounted on every Express app before routes. Any time a new external service is added (LLM provider, payment facilitator, Stellar network endpoint), the CSP `connect-src` directive must be updated.
+purpose-xyz-careguard's CSP is defined in `shared/security-middleware.ts` and mounted on every Express app before routes. Any time a new external service is added (LLM provider, payment facilitator, Stellar network endpoint), the CSP `connect-src` directive must be updated.
 
 ## Current Policy
 

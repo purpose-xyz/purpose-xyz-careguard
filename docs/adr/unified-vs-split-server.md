@@ -2,7 +2,7 @@
 
 **Status:** Accepted (short-term mitigation applied; long-term split recommended)  
 **Date:** 2026-06-28  
-**Issues:** [#237](https://github.com/harystyleseze/careguard/issues/237)
+**Issues:** [#237](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/237)
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Status:** Proposed
 **Date:** 2026-08-27
-**Issue:** [#1441](https://github.com/harystyleseze/careguard/issues/1441)
+**Issue:** [#1441](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/1441)
 
 ---
 
@@ -23,7 +23,7 @@ there is:
   be private) is invisible until runtime.
 
 This RFC proposes turning `shared/` into a first-class pnpm workspace package
-(`@careguard/shared`) with an explicit `exports` map, so the importable surface is
+(`@purpose-xyz-careguard/shared`) with an explicit `exports` map, so the importable surface is
 declared in one place and accidental coupling becomes a build/type error.
 
 ## Trade-off
@@ -51,7 +51,7 @@ type-checker and by workspace-aware tooling.
 ```json
 // shared/package.json
 {
-  "name": "@careguard/shared",
+  "name": "@purpose-xyz-careguard/shared",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -85,7 +85,7 @@ Each service gains a workspace dependency instead of a relative path:
 // services/bill-audit-api/package.json
 {
   "dependencies": {
-    "@careguard/shared": "workspace:*"
+    "@purpose-xyz-careguard/shared": "workspace:*"
   }
 }
 ```
@@ -96,7 +96,7 @@ and imports become package-specifier based:
 // before
 import { sanitizeUserString } from "../../shared/sanitize.ts";
 // after
-import { sanitizeUserString } from "@careguard/shared/sanitize";
+import { sanitizeUserString } from "@purpose-xyz-careguard/shared/sanitize";
 ```
 
 The `.ts` extension is dropped at the boundary because the `exports` map points at the
@@ -114,10 +114,10 @@ built `.js`/`.d.ts` artifacts.
    `dist/` with declaration files.
 3. **Write a codemod** (`scripts/codemod-shared-imports.ts`, run with `tsx`) that rewrites
    every `from "(\.\./)+shared/(.*?)\.ts"` in `services/**` and the root `*.ts` to
-   `from "@careguard/shared/$2"` and adds the `workspace:*` dependency to the owning
+   `from "@purpose-xyz-careguard/shared/$2"` and adds the `workspace:*` dependency to the owning
    `package.json`.
 4. **One-service-first pilot:** apply the codemod to `services/bill-audit-api` only, build
-   `shared`, run `pnpm --filter @careguard/bill-audit-api typecheck` and its tests. This
+   `shared`, run `pnpm --filter @purpose-xyz-careguard/bill-audit-api typecheck` and its tests. This
    proves the `exports` surface is complete (any missing export fails the type-check).
 5. **Roll out** to the remaining services, `agent/`, and root `server.ts` once the pilot is
    green, then delete the now-redundant relative reachability (e.g. ensure no

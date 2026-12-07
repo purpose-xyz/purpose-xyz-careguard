@@ -2,11 +2,11 @@
 
 - **Status:** Proposed
 - **Date:** 2026-08-27
-- **Relates to:** [#1447](https://github.com/harystyleseze/careguard/issues/1447)
+- **Relates to:** [#1447](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/1447)
 
 ## Context
 
-CareGuard uses two unrelated persistence strategies that coexist without a shared interface:
+purpose-xyz-careguard uses two unrelated persistence strategies that coexist without a shared interface:
 
 1. **JSONL + Snapshot** (`agent/tools.ts`): The agent persists spending data and transactions as append-only JSONL files with periodic snapshot compaction. Each care recipient has a directory under `data/recipients/<id>/` containing `transactions.jsonl`, `spending.snapshot.json`, `spending.json` (legacy), `policy.json`, `orders.json`, and `adherence.jsonl`. Reads load the snapshot first, then replay JSONL tail lines after `_snapshotTxCount`. Writes are atomic via tmp-file + rename.
 

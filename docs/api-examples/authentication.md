@@ -1,6 +1,6 @@
-# Authentication for CareGuard API Consumers
+# Authentication for purpose-xyz-careguard API Consumers
 
-CareGuard uses different credentials for different routes. A caregiver token is not an x402 payment, and neither credential should be sent to an endpoint that does not require it. Keep all tokens private and obtain them from the operator of your CareGuard deployment.
+purpose-xyz-careguard uses different credentials for different routes. A caregiver token is not an x402 payment, and neither credential should be sent to an endpoint that does not require it. Keep all tokens private and obtain them from the operator of your purpose-xyz-careguard deployment.
 
 ## Endpoint authentication map
 
@@ -24,10 +24,10 @@ curl --get "${CAREGUARD_API_URL}/recipients" \
   --header "Authorization: Bearer ${CAREGIVER_TOKEN}"
 ```
 
-A missing caregiver token returns `401`; an incorrect one returns `403`. The token is configured and rotated by the deployment operator; CareGuard does not issue it through a sign-in flow.
+A missing caregiver token returns `401`; an incorrect one returns `403`. The token is configured and rotated by the deployment operator; purpose-xyz-careguard does not issue it through a sign-in flow.
 
 ## Example: x402 is payment, not a bearer token
 
 For an x402-protected route, a request without proof receives `402 Payment Required`. The response describes the accepted payment. After constructing a valid proof, retry the same request with `X-Payment`. Do not put `CAREGIVER_TOKEN` in `X-Payment`, or send an x402 proof as `Authorization: Bearer`.
 
-For details on x402 challenges, see [Paying for CareGuard Endpoints with x402](paying-with-x402.md). For the caregiver-token authorization boundary and token lifecycle, see [Authentication and Authorization Model](../security/authn-authz.md).
+For details on x402 challenges, see [Paying for purpose-xyz-careguard Endpoints with x402](paying-with-x402.md). For the caregiver-token authorization boundary and token lifecycle, see [Authentication and Authorization Model](../security/authn-authz.md).

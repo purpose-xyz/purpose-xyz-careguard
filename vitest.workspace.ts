@@ -1,4 +1,4 @@
-// Vitest workspace configuration for careguard.
+// Vitest workspace configuration for purpose-xyz-careguard.
 // Run workspace tests across root and dashboard using: npm run test:all
 export default [
   ".",

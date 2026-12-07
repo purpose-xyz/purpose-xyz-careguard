@@ -284,7 +284,7 @@ export function handleSummary(data) {
 
   return {
     stdout: `
-=== CareGuard Drug Interactions Load Test Summary (Issue #802) ===
+=== purpose-xyz-careguard Drug Interactions Load Test Summary (Issue #802) ===
 Iterations:                   ${totalIter}
 Success rate:                 ${rate}%
 5xx errors:                   ${fivexx}

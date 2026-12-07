@@ -1,6 +1,6 @@
 # Game-Day Drill #961: Leaked-Secret Tabletop & Testnet Containment
 
-> **Issue:** [#961](https://github.com/harystyleseze/careguard/issues/961)  
+> **Issue:** [#961](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/961)  
 > **Runbook:** [docs/runbooks/leaked-secret.md](../runbooks/leaked-secret.md) · [docs/runbooks/rotate-secrets.md](../runbooks/rotate-secrets.md)  
 > **Target Environment:** **Stellar Testnet Only** (never run against mainnet or real secrets)
 

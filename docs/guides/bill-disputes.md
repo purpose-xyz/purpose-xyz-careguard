@@ -1,6 +1,6 @@
 # How to Dispute a Medical Bill
 
-If a CareGuard audit flags a charge, first confirm the details with the provider and insurer. The audit is a screening aid, not a final decision about what your plan covers or what a provider must charge.
+If a purpose-xyz-careguard audit flags a charge, first confirm the details with the provider and insurer. The audit is a screening aid, not a final decision about what your plan covers or what a provider must charge.
 
 ## Review the paperwork
 
@@ -14,6 +14,6 @@ Contact the provider's billing office and ask for a written explanation of the f
 
 If you still believe the charge is wrong, send a written dispute to the provider and follow the insurer's appeal instructions, if applicable. Ask about the deadline for filing and whether payment or collections can be paused while the review is underway; do not assume either is automatic. Keep a copy and note when and how you sent it.
 
-The **Dispute** button in the Bills tab can prepare a letter for you to review. **Email Text** opens a copyable message; CareGuard does not send it. Edit the details as needed and send it yourself. See [Sending a Generated Dispute Email](sending-a-dispute-email.md) for those steps.
+The **Dispute** button in the Bills tab can prepare a letter for you to review. **Email Text** opens a copyable message; purpose-xyz-careguard does not send it. Edit the details as needed and send it yourself. See [Sending a Generated Dispute Email](sending-a-dispute-email.md) for those steps.
 
 For help submitting a bill and reading the audit summary, see [How to Submit and Audit a Medical Bill](submitting-a-bill.md). For explanations of the audit labels, see [Bill Audit Findings Explained](bill-audit-findings-explained.md).

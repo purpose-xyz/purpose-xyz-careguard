@@ -53,7 +53,7 @@
      - Production: Check Render or Docker logs for crashes, exit codes, or unhandled exceptions.
 
 4. **Client-Side (Poll/SSE) Diagnostics**
-   - CareGuard implements dynamic Server-Sent Events (SSE) via `/agent/stream` to push state updates on change (spending, transactions, status).
+   - purpose-xyz-careguard implements dynamic Server-Sent Events (SSE) via `/agent/stream` to push state updates on change (spending, transactions, status).
    - If SSE fails (due to intermediate proxies, Cloudflare limits, or unsupported client environments), the dashboard automatically falls back to HTTP polling every 3 seconds (`fetchSpending` and `fetchTransactions`).
    - Open Browser Developer Tools → **Network Tab** → Filter by `EventSource` or `stream`. Inspect the connection state:
      - Ongoing/Pending state (200 OK with `Content-Type: text/event-stream`) indicates a healthy SSE stream.

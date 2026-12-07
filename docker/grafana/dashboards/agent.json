@@ -101,9 +101,9 @@
     }
   ],
   "schemaVersion": 39,
-  "tags": ["careguard", "agent"],
+  "tags": ["purpose-xyz-careguard", "agent"],
   "time": { "from": "now-1h", "to": "now" },
-  "title": "CareGuard - Agent",
+  "title": "purpose-xyz-careguard - Agent",
   "uid": "careguard-agent",
   "version": 1
 }

@@ -1,8 +1,8 @@
-# CareGuard Multi-Window, Multi-Burn-Rate SLO Alert Rules — Issue #958
+# purpose-xyz-careguard Multi-Window, Multi-Burn-Rate SLO Alert Rules — Issue #958
 #
 # Implements the Google SRE workbook multi-window, multi-burn-rate alerting
 # pattern on top of the pre-aggregated SLI ratio series defined in
-# docker/prometheus/recording-rules.yml (`careguard:<sli>:error:ratio_rate<window>`).
+# docker/prometheus/recording-rules.yml (`purpose-xyz-careguard:<sli>:error:ratio_rate<window>`).
 #
 # Each alert pairs a short-window breach with a long-window breach so transient
 # spikes do not page on-call while genuine error-budget burn is caught quickly:
@@ -27,9 +27,9 @@ groups:
       - alert: AgentRunBurnRateCritical
         # 14.4x burn rate on 1% error budget = 0.144
         expr: |
-          careguard:agent_run_error:ratio_rate1h > (14.4 * 0.01)
+          purpose-xyz-careguard:agent_run_error:ratio_rate1h > (14.4 * 0.01)
           and
-          careguard:agent_run_error:ratio_rate5m > (14.4 * 0.01)
+          purpose-xyz-careguard:agent_run_error:ratio_rate5m > (14.4 * 0.01)
         for: 2m
         labels:
           severity: critical
@@ -39,14 +39,14 @@ groups:
           description: >
             Agent run error ratio is {{ $value | humanizePercentage }} across
             both 5m and 1h windows (14.4x burn rate against 99% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
       - alert: AgentRunBurnRateWarning
         # 1x burn rate on 1% error budget = 0.01
         expr: |
-          careguard:agent_run_error:ratio_rate3d > (1 * 0.01)
+          purpose-xyz-careguard:agent_run_error:ratio_rate3d > (1 * 0.01)
           and
-          careguard:agent_run_error:ratio_rate6h > (1 * 0.01)
+          purpose-xyz-careguard:agent_run_error:ratio_rate6h > (1 * 0.01)
         for: 15m
         labels:
           severity: warning
@@ -56,7 +56,7 @@ groups:
           description: >
             Agent run error ratio is {{ $value | humanizePercentage }} across
             both 6h and 3d windows (sustained burn against 99% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/README.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/README.md"
 
   # -------------------------------------------------------------------------
   # Stellar transaction SLO (target >= 99.5% success => 0.005 error budget)
@@ -66,9 +66,9 @@ groups:
       - alert: StellarTxBurnRateCritical
         # 14.4x burn rate on 0.5% error budget = 0.072
         expr: |
-          careguard:stellar_tx_error:ratio_rate1h > (14.4 * 0.005)
+          purpose-xyz-careguard:stellar_tx_error:ratio_rate1h > (14.4 * 0.005)
           and
-          careguard:stellar_tx_error:ratio_rate5m > (14.4 * 0.005)
+          purpose-xyz-careguard:stellar_tx_error:ratio_rate5m > (14.4 * 0.005)
         for: 2m
         labels:
           severity: critical
@@ -78,14 +78,14 @@ groups:
           description: >
             Stellar tx error ratio is {{ $value | humanizePercentage }} across
             both 5m and 1h windows (14.4x burn rate against 99.5% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
       - alert: StellarTxBurnRateWarning
         # 1x burn rate on 0.5% error budget = 0.005
         expr: |
-          careguard:stellar_tx_error:ratio_rate3d > (1 * 0.005)
+          purpose-xyz-careguard:stellar_tx_error:ratio_rate3d > (1 * 0.005)
           and
-          careguard:stellar_tx_error:ratio_rate6h > (1 * 0.005)
+          purpose-xyz-careguard:stellar_tx_error:ratio_rate6h > (1 * 0.005)
         for: 15m
         labels:
           severity: warning
@@ -95,7 +95,7 @@ groups:
           description: >
             Stellar tx error ratio is {{ $value | humanizePercentage }} across
             both 6h and 3d windows (sustained burn against 99.5% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/oz-facilitator-outage.md"
 
   # -------------------------------------------------------------------------
   # x402 settlement SLO (target >= 99.5% success => 0.005 error budget)
@@ -105,9 +105,9 @@ groups:
       - alert: X402SettlementBurnRateCritical
         # 14.4x burn rate on 0.5% error budget = 0.072
         expr: |
-          careguard:x402_settlement_error:ratio_rate1h > (14.4 * 0.005)
+          purpose-xyz-careguard:x402_settlement_error:ratio_rate1h > (14.4 * 0.005)
           and
-          careguard:x402_settlement_error:ratio_rate5m > (14.4 * 0.005)
+          purpose-xyz-careguard:x402_settlement_error:ratio_rate5m > (14.4 * 0.005)
         for: 2m
         labels:
           severity: critical
@@ -117,14 +117,14 @@ groups:
           description: >
             x402 settlement error ratio is {{ $value | humanizePercentage }} across
             both 5m and 1h windows (14.4x burn rate against 99.5% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/x402-facilitator-down.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/x402-facilitator-down.md"
 
       - alert: X402SettlementBurnRateWarning
         # 1x burn rate on 0.5% error budget = 0.005
         expr: |
-          careguard:x402_settlement_error:ratio_rate3d > (1 * 0.005)
+          purpose-xyz-careguard:x402_settlement_error:ratio_rate3d > (1 * 0.005)
           and
-          careguard:x402_settlement_error:ratio_rate6h > (1 * 0.005)
+          purpose-xyz-careguard:x402_settlement_error:ratio_rate6h > (1 * 0.005)
         for: 15m
         labels:
           severity: warning
@@ -134,7 +134,7 @@ groups:
           description: >
             x402 settlement error ratio is {{ $value | humanizePercentage }} across
             both 6h and 3d windows (sustained burn against 99.5% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/x402-facilitator-down.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/x402-facilitator-down.md"
 
   # -------------------------------------------------------------------------
   # Agent LLM SLO (target <= 1% error => 0.01 error budget)
@@ -144,9 +144,9 @@ groups:
       - alert: AgentLlmBurnRateCritical
         # 14.4x burn rate on 1% error budget = 0.144
         expr: |
-          careguard:agent_llm_error:ratio_rate1h > (14.4 * 0.01)
+          purpose-xyz-careguard:agent_llm_error:ratio_rate1h > (14.4 * 0.01)
           and
-          careguard:agent_llm_error:ratio_rate5m > (14.4 * 0.01)
+          purpose-xyz-careguard:agent_llm_error:ratio_rate5m > (14.4 * 0.01)
         for: 2m
         labels:
           severity: critical
@@ -156,14 +156,14 @@ groups:
           description: >
             Agent LLM error ratio is {{ $value | humanizePercentage }} across
             both 5m and 1h windows (14.4x burn rate against 1% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/llm-rate-limit.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/llm-rate-limit.md"
 
       - alert: AgentLlmBurnRateWarning
         # 1x burn rate on 1% error budget = 0.01
         expr: |
-          careguard:agent_llm_error:ratio_rate3d > (1 * 0.01)
+          purpose-xyz-careguard:agent_llm_error:ratio_rate3d > (1 * 0.01)
           and
-          careguard:agent_llm_error:ratio_rate6h > (1 * 0.01)
+          purpose-xyz-careguard:agent_llm_error:ratio_rate6h > (1 * 0.01)
         for: 15m
         labels:
           severity: warning
@@ -173,4 +173,4 @@ groups:
           description: >
             Agent LLM error ratio is {{ $value | humanizePercentage }} across
             both 6h and 3d windows (sustained burn against 1% SLO).
-          runbook_url: "https://github.com/harystyleseze/careguard/blob/main/docs/runbooks/llm-rate-limit.md"
+          runbook_url: "https://github.com/purpose-xyz/purpose-xyz-careguard/blob/main/docs/runbooks/llm-rate-limit.md"

@@ -1,6 +1,6 @@
 # Drug Name Normalization
 
-All drug name lookups in CareGuard are **case-insensitive**. Normalization happens at two layers:
+All drug name lookups in purpose-xyz-careguard are **case-insensitive**. Normalization happens at two layers:
 
 ## Layer 1 — Module init (source data)
 

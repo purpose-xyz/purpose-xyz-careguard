@@ -58,7 +58,7 @@ Concretely:
   reset local dev state) — operators must avoid it on any host being used to track
   real error-budget burn, and this doc is the reference for why.
 - Remote-write is **not yet configured**. This is an accepted gap for the current
-  single-host deployment; revisit if CareGuard moves to a multi-host or production
+  single-host deployment; revisit if purpose-xyz-careguard moves to a multi-host or production
   deployment where host loss must not mean metrics loss.
 
 ## Alignment with SLO windows

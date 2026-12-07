@@ -1,6 +1,6 @@
 # Drug Interaction Alerts for Caregivers
 
-CareGuard can check the medications on a care recipient's profile for possible interactions. The result is a prompt to review the combination, not a diagnosis or a substitute for advice from a pharmacist or clinician.
+purpose-xyz-careguard can check the medications on a care recipient's profile for possible interactions. The result is a prompt to review the combination, not a diagnosis or a substitute for advice from a pharmacist or clinician.
 
 ## Where to find an alert
 

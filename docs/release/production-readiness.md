@@ -1,6 +1,6 @@
 # Production-Readiness Checklist
 
-Use this checklist before routing live traffic to any CareGuard deployment. Each item links to the relevant runbook or doc. **All gates must be checked before a mainnet cutover.**
+Use this checklist before routing live traffic to any purpose-xyz-careguard deployment. Each item links to the relevant runbook or doc. **All gates must be checked before a mainnet cutover.**
 
 ---
 

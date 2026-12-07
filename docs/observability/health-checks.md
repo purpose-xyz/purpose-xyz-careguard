@@ -1,6 +1,6 @@
 # Health-Check and Readiness Response Schema
 
-CareGuard's unified server (`server.ts`) exposes two probe endpoints with different
+purpose-xyz-careguard's unified server (`server.ts`) exposes two probe endpoints with different
 purposes. This doc defines their response shapes, what "degraded" means, and which
 infra consumes each one.
 

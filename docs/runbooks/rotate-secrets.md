@@ -105,7 +105,7 @@ Schedule the following in your team's calendar every 3 months:
 | JWT secret (once #10 lands) | Dual-verify rotation |
 | Audit-log tamper game-day drill | Run `npx tsx scripts/drill-audit-tamper.ts` & time detection/lockdown per `docs/runbooks/audit-log-tamper-detected.md` |
 
-**Suggested calendar entry:** `CareGuard secret rotation — Q[1/2/3/4]`
+**Suggested calendar entry:** `purpose-xyz-careguard secret rotation — Q[1/2/3/4]`
 
 Set a recurring reminder every 90 days. After each rotation, append a dated entry to `data/audit.log.jsonl` manually or via the admin API for compliance tracking.
 
@@ -128,8 +128,8 @@ Rehearse the full quarterly calendar in one timed sitting against staging:
 
 ## Related
 
-- Issue [#95](https://github.com/harystyleseze/careguard/issues/95) — original spec
-- Issue [#10](https://github.com/harystyleseze/careguard/issues/10) — auth (JWT)
+- Issue [#95](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/95) — original spec
+- Issue [#10](https://github.com/purpose-xyz/purpose-xyz-careguard/issues/10) — auth (JWT)
 - `scripts/rotate-agent-wallet.ts` — automation for agent wallet rotation
 - `docs/runbooks/wallet-low.md` — what to do when the wallet balance is low
 - `docs/SECURITY.md` — full security overview

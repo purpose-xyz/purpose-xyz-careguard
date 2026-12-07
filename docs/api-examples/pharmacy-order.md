@@ -24,7 +24,7 @@ This guide walks external API consumers through submitting a medication order an
 ## The MPP Payment Flow
 
 ```
-Client                          CareGuard Pharmacy Payment Service         Stellar
+Client                          purpose-xyz-careguard Pharmacy Payment Service         Stellar
   |                                        |                                  |
   | 1. POST /pharmacy/order                |                                  |
   |    { drug, pharmacy, amount }          |                                  |
@@ -184,5 +184,5 @@ Do not reuse an x402 client library to talk to `/pharmacy/order` — the header 
 ## Related reading
 
 - [MPP Charge Service — Persistence Model](../services/mpp.md) — internal challenge-state and order persistence details
-- [Paying with x402](paying-with-x402.md) — the separate payment protocol used by CareGuard's paid data endpoints
+- [Paying with x402](paying-with-x402.md) — the separate payment protocol used by purpose-xyz-careguard's paid data endpoints
 - [OpenAPI Spec](../openapi.yml) — full API schema

@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "CareGuard",
+    "title": "purpose-xyz-careguard",
     "subtitle": "AI Healthcare Agent on Stellar"
   },
   "status": {
@@ -83,13 +83,13 @@
     "showAll": "Show all items",
     "sortByOvercharge": "Sort by overcharge",
     "sortDefault": "Default order",
-    "notAudited": "CareGuard checks hospital bills line by line to catch overcharges and billing errors before you pay.",
+    "notAudited": "purpose-xyz-careguard checks hospital bills line by line to catch overcharges and billing errors before you pay.",
     "runAudit": "Audit a hospital bill",
     "runAuditHint": "Takes about a minute — runs from the Overview tab."
   },
   "policy": {
     "title": "Spending Policy for Rosa",
-    "description": "These limits are enforced server-side by the CareGuard agent before every payment.",
+    "description": "These limits are enforced server-side by the purpose-xyz-careguard agent before every payment.",
     "dailyLimit": "Daily Spending Limit ($)",
     "monthlyLimit": "Monthly Spending Limit ($)",
     "medicationBudget": "Medication Monthly Budget ($)",
@@ -174,7 +174,7 @@
     "notConnected": "Not connected"
   },
   "pdf": {
-    "careguard": "CareGuard",
+    "purpose-xyz-careguard": "purpose-xyz-careguard",
     "subtitle": "AI Healthcare Agent on Stellar",
     "billAudit": "Medical Bill Audit Report",
     "medication": "Medication Price Comparison Report",

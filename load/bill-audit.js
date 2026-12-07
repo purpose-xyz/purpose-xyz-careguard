@@ -178,7 +178,7 @@ export function auditLargeBill() {
 export function handleSummary(data) {
   return {
     stdout: `
-=== CareGuard Bill Audit Load Test Summary ===
+=== purpose-xyz-careguard Bill Audit Load Test Summary ===
 Iterations:          ${data.metrics.iterations?.values?.count ?? "?"}
 Success rate:        ${((data.metrics.success_rate?.values?.rate ?? 0) * 100).toFixed(1)}%
 5xx errors:           ${data.metrics.errors_5xx?.values?.count ?? 0}

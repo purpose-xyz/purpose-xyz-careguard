@@ -2,7 +2,7 @@
 
 ## Overview
 
-Cross-Origin Resource Sharing (CORS) is configured via `shared/cors.ts`. The middleware restricts which origins can make requests to the CareGuard API.
+Cross-Origin Resource Sharing (CORS) is configured via `shared/cors.ts`. The middleware restricts which origins can make requests to the purpose-xyz-careguard API.
 
 ## Configuration
 
@@ -11,7 +11,7 @@ Cross-Origin Resource Sharing (CORS) is configured via `shared/cors.ts`. The mid
 Set `DASHBOARD_ORIGIN` in the environment to the exact dashboard origin:
 
 ```
-DASHBOARD_ORIGIN=https://careguard.example.com
+DASHBOARD_ORIGIN=https://purpose-xyz-careguard.example.com
 ```
 
 When set, this is the **only** origin allowed. No other origins can make cross-origin requests.
@@ -21,7 +21,7 @@ When set, this is the **only** origin allowed. No other origins can make cross-o
 A comma-separated list of origins:
 
 ```
-ALLOWED_ORIGINS=https://app.careguard.example.com,https://admin.careguard.example.com
+ALLOWED_ORIGINS=https://app.purpose-xyz-careguard.example.com,https://admin.purpose-xyz-careguard.example.com
 ```
 
 ### Default (no env vars)

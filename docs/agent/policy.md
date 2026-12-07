@@ -1,6 +1,6 @@
 # Agent Spending Policy
 
-CareGuard applies spending policy checks in this order:
+purpose-xyz-careguard applies spending policy checks in this order:
 
 1. `monthlyLimit` is the overall monthly cap across medications, bills, and service fees.
 2. `medicationMonthlyBudget` and `billMonthlyBudget` are category caps inside that overall monthly cap.

@@ -53,9 +53,9 @@ function defaultDbPath(): string {
     return ':memory:';
   }
   if (process.env.DATA_DIR) {
-    return path.join(process.env.DATA_DIR, 'careguard.sqlite');
+    return path.join(process.env.DATA_DIR, 'purpose-xyz-careguard.sqlite');
   }
-  return path.join(getDataDir(), 'careguard.sqlite');
+  return path.join(getDataDir(), 'purpose-xyz-careguard.sqlite');
 }
 
 export class ProviderBillHistoryStore {

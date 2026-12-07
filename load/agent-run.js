@@ -126,7 +126,7 @@ export function handleSummary(data) {
 
   return {
     stdout: `
-=== CareGuard Load Test Summary ===
+=== purpose-xyz-careguard Load Test Summary ===
 ${spendingNote}
 
 Iterations:   ${data.metrics.iterations?.values?.count ?? "?"}

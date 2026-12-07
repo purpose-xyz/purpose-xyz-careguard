@@ -91,9 +91,9 @@
     }
   ],
   "schemaVersion": 39,
-  "tags": ["careguard"],
+  "tags": ["purpose-xyz-careguard"],
   "time": { "from": "now-1h", "to": "now" },
-  "title": "CareGuard Overview",
+  "title": "purpose-xyz-careguard Overview",
   "uid": "careguard-overview",
   "version": 1
 }

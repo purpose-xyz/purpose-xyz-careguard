@@ -1,6 +1,6 @@
 # Structured Logging Schema
 
-All CareGuard services log via the shared Pino logger in `shared/logger.ts`. Logs are emitted as newline-delimited JSON in production and as human-readable output via `pino-pretty` in development.
+All purpose-xyz-careguard services log via the shared Pino logger in `shared/logger.ts`. Logs are emitted as newline-delimited JSON in production and as human-readable output via `pino-pretty` in development.
 
 ---
 
@@ -113,10 +113,10 @@ Every HTTP request receives a UUID (`requestId`) set by `requestContextMiddlewar
 
 ```bash
 # Example: grep all logs for a specific request
-grep '"requestId":"a1b2c3d4-e5f6-7890-abcd-ef1234567890"' careguard.log
+grep '"requestId":"a1b2c3d4-e5f6-7890-abcd-ef1234567890"' purpose-xyz-careguard.log
 
 # jq filter
-jq 'select(.requestId == "a1b2c3d4-e5f6-7890-abcd-ef1234567890")' careguard.log
+jq 'select(.requestId == "a1b2c3d4-e5f6-7890-abcd-ef1234567890")' purpose-xyz-careguard.log
 ```
 
 ### By `agentRunId`
@@ -125,13 +125,13 @@ When the agent processes a request, `setAgentRunId()` in `shared/request-context
 
 ```bash
 # Find all logs for a specific agent run
-jq 'select(.agentRunId == "a1b2c3d4-e5f6-7890-abcd-ef1234567890")' careguard.log
+jq 'select(.agentRunId == "a1b2c3d4-e5f6-7890-abcd-ef1234567890")' purpose-xyz-careguard.log
 ```
 
 ### Combined query
 
 ```bash
-jq 'select(.requestId == "REQ-123" and .agentRunId == "RUN-456")' careguard.log
+jq 'select(.requestId == "REQ-123" and .agentRunId == "RUN-456")' purpose-xyz-careguard.log
 ```
 
 ---

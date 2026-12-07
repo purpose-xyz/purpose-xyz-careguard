@@ -1,17 +1,17 @@
-# Paying for CareGuard Endpoints with x402
+# Paying for purpose-xyz-careguard Endpoints with x402
 
-This guide explains how external API consumers and third-party applications can authenticate and pay for CareGuard's protected endpoints using the **x402 protocol** on the Stellar network.
+This guide explains how external API consumers and third-party applications can authenticate and pay for purpose-xyz-careguard's protected endpoints using the **x402 protocol** on the Stellar network.
 
 > [!NOTE]
-> This guide is intended for external API consumers calling CareGuard endpoints from their client applications. For internal backend setup and OpenZeppelin Facilitator server configuration, refer to [docs/setup/x402.md](../setup/x402.md).
+> This guide is intended for external API consumers calling purpose-xyz-careguard endpoints from their client applications. For internal backend setup and OpenZeppelin Facilitator server configuration, refer to [docs/setup/x402.md](../setup/x402.md).
 
 ---
 
 ## Overview
 
-CareGuard uses the x402 protocol to gate access to premium data and compute services (such as medical bill auditing and pharmacy price comparisons). Instead of static monthly API subscriptions or API key billing, requests are paid per-call using **USDC on Stellar**.
+purpose-xyz-careguard uses the x402 protocol to gate access to premium data and compute services (such as medical bill auditing and pharmacy price comparisons). Instead of static monthly API subscriptions or API key billing, requests are paid per-call using **USDC on Stellar**.
 
-When a client requests an x402-protected endpoint without a valid payment proof header, CareGuard responds with an `HTTP 402 Payment Required` challenge. The client builds and signs a payment transaction or authorization entry on Stellar, attaches it to the request via the `X-Payment` header, and retries.
+When a client requests an x402-protected endpoint without a valid payment proof header, purpose-xyz-careguard responds with an `HTTP 402 Payment Required` challenge. The client builds and signs a payment transaction or authorization entry on Stellar, attaches it to the request via the `X-Payment` header, and retries.
 
 ---
 
@@ -31,7 +31,7 @@ The following endpoints require x402 micropayments per request:
 
 ```
 +--------+                    +------------------+                   +---------------+
-| Client |                    | CareGuard Server |                   | Facilitator   |
+| Client |                    | purpose-xyz-careguard Server |                   | Facilitator   |
 +---+----+                    +--------+---------+                   +-------+-------+
     |                                  |                                     |
     | 1. GET /pharmacy/compare         |                                     |
@@ -63,7 +63,7 @@ The following endpoints require x402 micropayments per request:
 When sending a request to a protected endpoint without payment headers:
 
 ```bash
-curl -i https://api.careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg
+curl -i https://api.purpose-xyz-careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg
 ```
 
 The server responds with `HTTP 402 Payment Required` and a challenge payload outlining payment requirements:
@@ -123,11 +123,11 @@ const paymentPayload = await scheme.createPaymentHeader({
 Re-issue the original request with the computed payment payload attached in the `X-Payment` header:
 
 ```bash
-curl -i https://api.careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg \
+curl -i https://api.purpose-xyz-careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg \
   -H "X-Payment: <BASE64_OR_JSON_PAYMENT_PAYLOAD>"
 ```
 
-CareGuard verifies the payload against the facilitator. Upon successful settlement confirmation, the server processes your query and returns `HTTP 200 OK`:
+purpose-xyz-careguard verifies the payload against the facilitator. Upon successful settlement confirmation, the server processes your query and returns `HTTP 200 OK`:
 
 ```http
 HTTP/1.1 200 OK
@@ -165,7 +165,7 @@ const x402Fetch = wrapFetchWithX402(fetch, {
 });
 
 // Use x402Fetch like standard fetch
-const response = await x402Fetch("https://api.careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg");
+const response = await x402Fetch("https://api.purpose-xyz-careguard.xyz/pharmacy/compare?drug=Lisinopril&dosage=10mg");
 const data = await response.json();
 console.log("Pharmacy comparison result:", data);
 ```
@@ -178,6 +178,6 @@ It is important to distinguish this document from internal facilitator administr
 
 | Topic | Consumer Guide (`paying-with-x402.md`) | Facilitator Setup (`x402.md`) |
 |---|---|---|
-| **Target Audience** | External API developers, third-party integrations | Internal CareGuard DevOps & system administrators |
+| **Target Audience** | External API developers, third-party integrations | Internal purpose-xyz-careguard DevOps & system administrators |
 | **Focus** | How clients pay for API calls via Stellar | How backend servers configure `OZ_FACILITATOR_API_KEY` |
 | **Key Responsibilities** | Signing Stellar authorization entries & passing `X-Payment` | Facilitator health monitoring & environment variables |

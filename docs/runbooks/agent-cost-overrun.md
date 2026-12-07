@@ -27,7 +27,7 @@ normal baseline.
 1. **Identify the category.** The alert's `$labels.category` tells you which
    spending category is over budget: `medications`, `bills`, or `service_fees`.
 
-2. **Check the Spending by Category panel.** In Grafana, open the CareGuard
+2. **Check the Spending by Category panel.** In Grafana, open the purpose-xyz-careguard
    Overview dashboard and look at the "Spending by Category" stat panel. A
    sudden jump in any category confirms the overrun. Compare against the
    normal baseline (medications should be the largest category; service fees

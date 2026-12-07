@@ -2,7 +2,7 @@
 
 **Symptom**
 
-There are **two distinct 429s** in CareGuard — this runbook is about the
+There are **two distinct 429s** in purpose-xyz-careguard — this runbook is about the
 first one; don't confuse them:
 
 1. **LLM provider rate limit (Groq/OpenAI-compatible 429)** — the LLM API
@@ -25,7 +25,7 @@ first one; don't confuse them:
      an LLM error (see "Current behaviour," below).
    - Server logs contain a `"LLM API error"` entry with the raw provider
      message and the iteration number (`agent/runner.ts`).
-2. **CareGuard's own agent-queue 429** — unrelated to the LLM provider.
+2. **purpose-xyz-careguard's own agent-queue 429** — unrelated to the LLM provider.
    Thrown by `shared/agent-queue.ts` when more than `MAX_QUEUE_SIZE`
    (default `10`) requests are already waiting because
    `AGENT_CONCURRENCY` (default `1`) concurrent runs are in flight. This
@@ -160,7 +160,7 @@ switch LLM provider or model — see Remediation below.
 
 ## Remediation — switching LLM provider or model
 
-CareGuard's agent talks to the LLM through the standard `openai` SDK
+purpose-xyz-careguard's agent talks to the LLM through the standard `openai` SDK
 against an **OpenAI-compatible chat-completions endpoint**, configured
 entirely through three environment variables (`docs/agent/llm-config.md`,
 which is the authoritative reference for every LLM-related environment
@@ -247,5 +247,5 @@ Action items:
 - [`docs/troubleshooting.md`](../troubleshooting.md) — existing one-line pointer for "Groq / LLM provider 429"
 - [`rotate-render-secrets.md`](rotate-render-secrets.md) — `SIGHUP` vs. manual-restart precedent this runbook builds on
 - `agent/runner.ts` — the LLM-call error handling this runbook documents
-- `shared/agent-queue.ts` — CareGuard's own, unrelated 429 (agent-run concurrency queue)
+- `shared/agent-queue.ts` — purpose-xyz-careguard's own, unrelated 429 (agent-run concurrency queue)
 - `agent/__tests__/runner-llm-chaos.test.ts` (Issue #807) — intended regression tests for the explicit-error/non-empty-summary guarantee; currently fails to execute due to a pre-existing, unrelated `vi.mock` hoisting bug (see "Current behaviour," above)

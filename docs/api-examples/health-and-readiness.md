@@ -1,15 +1,15 @@
 # Health and Readiness Monitoring Guide (`/health` & `/ready`)
 
-This guide explains how third-party integrators, API consumers, and uptime monitoring tools can monitor CareGuard service availability using the `/health` and `/ready` endpoints.
+This guide explains how third-party integrators, API consumers, and uptime monitoring tools can monitor purpose-xyz-careguard service availability using the `/health` and `/ready` endpoints.
 
 ---
 
 ## Overview
 
-CareGuard provides two distinct status monitoring endpoints:
+purpose-xyz-careguard provides two distinct status monitoring endpoints:
 
-1. **Liveness Probe (`GET /health`)**: A lightweight process check confirming that the CareGuard Web server is running and accepting HTTP connections.
-2. **Readiness Probe (`GET /ready`)**: A comprehensive dependency check verifying that CareGuard has valid credentials, Stellar Horizon RPC network connectivity, and OpenZeppelin x402 facilitator access to process API transactions.
+1. **Liveness Probe (`GET /health`)**: A lightweight process check confirming that the purpose-xyz-careguard Web server is running and accepting HTTP connections.
+2. **Readiness Probe (`GET /ready`)**: A comprehensive dependency check verifying that purpose-xyz-careguard has valid credentials, Stellar Horizon RPC network connectivity, and OpenZeppelin x402 facilitator access to process API transactions.
 
 ---
 
@@ -57,7 +57,7 @@ If the server booted in degraded mode (e.g. initial Horizon unreachable at start
 
 ### 2. Readiness Probe (`GET /ready`)
 
-The `/ready` endpoint inspects essential service dependencies before indicating that CareGuard is ready for live traffic.
+The `/ready` endpoint inspects essential service dependencies before indicating that purpose-xyz-careguard is ready for live traffic.
 
 - **HTTP Method**: `GET`
 - **URL**: `/ready`
