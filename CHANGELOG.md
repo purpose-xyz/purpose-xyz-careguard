@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Scaffold transferred into `purpose-xyz` with full git history; workflows and inherited automation intentionally excluded.
+- Repository references updated to `purpose-xyz-careguard` across documentation and code.
+
 All notable changes to purpose-xyz-careguard will be documented here.
 
 This file is auto-updated by the release workflow on each `v*` tag push.
