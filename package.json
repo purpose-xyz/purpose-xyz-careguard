@@ -96,7 +96,7 @@
     "proper-lockfile": "^4.1.2",
     "rate-limit-redis": "^6.0.1",
     "sonner": "^2.0.7",
-    "tailwindcss": "^4.3.1",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.12",
     "viem": "^2.57.7",
     "zod": "^4.0.0"
